@@ -50,15 +50,6 @@
         background-image: linear-gradient(135deg, rgba(6, 182, 212, 0.08), rgba(34, 197, 94, 0.06));
       }
 
-      .nav-link {
-        opacity: 0.82;
-        transition: 0.2s ease;
-      }
-
-      .nav-link:hover {
-        opacity: 1;
-      }
-
       .tab-btn.active {
         background: linear-gradient(135deg, rgba(34, 197, 94, 0.2), rgba(6, 182, 212, 0.2));
         border-color: rgba(34, 197, 94, 0.5);
@@ -438,7 +429,7 @@
           presentToday: 'आज उपस्थित',
           activeClasses: 'सक्रिय कक्षा',
           codingProgress: 'कोडिङ प्रगति',
-          attendanceOverview: 'उपस्थिति Übersicht',
+          attendanceOverview: 'उपस्थिति विहंगावलोकन',
           studentName: 'विद्यार्थीको नाम',
           className: 'कक्षा',
           status: 'स्थिति',
@@ -488,10 +479,7 @@
         }
       };
 
-      const state = {
-        currentRole: 'teacher',
-        language: 'en'
-      };
+      const state = { currentRole: 'teacher', language: 'en' };
 
       const authMessage = document.getElementById('authMessage');
       const authSection = document.getElementById('authSection');
