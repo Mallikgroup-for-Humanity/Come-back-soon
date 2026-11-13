@@ -1,31 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
-<!-- 
-  MIT License
-  Copyright (c) 2026 mallik group / Niraj Mallik
-  
-  Permission is hereby granted, free of charge, to any person obtaining a copy
-  of this software and associated documentation files (the "Software"), to deal
-  in the Software without restriction, including without limitation the rights
-  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-  copies of the Software, and to permit persons to whom the Software is
-  furnished to do so, subject to the following conditions:
-  
-  The above copyright notice and this permission notice shall be included in all
-  copies or substantial portions of the Software.
--->
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Shikshya Global AI | humanity Nepal Soul by mallik group</title>
-  
-  <!-- Tailwind CSS -->
+
   <script src="https://cdn.tailwindcss.com"></script>
-  
-  <!-- Google Fonts & Icons -->
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -51,7 +36,7 @@
       background-color: #030712;
       color: #f8fafc;
       overflow-x: hidden;
-      background-image: 
+      background-image:
         radial-gradient(circle at 15% 50%, rgba(6, 182, 212, 0.05), transparent 50%),
         radial-gradient(circle at 85% 30%, rgba(139, 92, 246, 0.05), transparent 50%);
     }
@@ -68,13 +53,11 @@
       text-shadow: 0 0 10px rgba(6, 182, 212, 0.5);
     }
 
-    /* Custom Scrollbar */
     ::-webkit-scrollbar { width: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
     ::-webkit-scrollbar-thumb:hover { background: #06b6d4; }
 
-    /* Terminal Scanline */
     .scanline {
       width: 100%;
       height: 2px;
@@ -108,10 +91,15 @@
       0%, 80%, 100% { transform: scale(0); }
       40% { transform: scale(1); }
     }
+
+    .auth-tab-active {
+      background: linear-gradient(to right, rgba(6, 182, 212, 0.25), rgba(139, 92, 246, 0.25));
+      border-color: rgba(103, 232, 249, 0.5);
+      color: #fff;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col font-sans selection:bg-cyan-500/30">
-
   <header class="glass-panel sticky top-0 z-50 border-b border-slate-800">
     <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
       <div class="flex items-center gap-4">
@@ -125,6 +113,7 @@
           <p class="text-[10px] text-slate-400 font-medium uppercase tracking-wider">by mallik group &bull; Dev: Niraj Mallik</p>
         </div>
       </div>
+
       <div class="hidden sm:flex items-center gap-3 text-xs font-mono">
         <div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-900 border border-slate-700">
           <div id="statusDot" class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></div>
@@ -135,35 +124,62 @@
   </header>
 
   <main class="flex-1 max-w-7xl mx-auto w-full p-4 grid grid-cols-1 lg:grid-cols-12 gap-6 relative">
-    
-    <!-- Left Column: Chat Interface & Setup -->
     <div class="lg:col-span-8 flex flex-col h-[calc(100vh-100px)]">
-      
-      <!-- API Key Setup View -->
-      <div id="setupView" class="flex-1 flex flex-col items-center justify-center p-6 animate-[fadeIn_0.5s_ease-out]">
+      <div id="authView" class="flex-1 flex flex-col items-center justify-center p-6 animate-[fadeIn_0.5s_ease-out]">
         <div class="glass-panel p-8 rounded-2xl max-w-md w-full text-center relative overflow-hidden border-cyan-500/30">
           <div class="absolute -top-10 -right-10 w-32 h-32 bg-cyan-500/20 blur-3xl rounded-full"></div>
-          
+
+          <i class="fa-solid fa-user-shield text-4xl text-cyan-400 mb-4 drop-shadow-[0_0_10px_rgba(6,182,212,0.6)]"></i>
+          <h2 class="text-2xl font-bold text-white mb-2">Welcome to Shikshya</h2>
+          <p class="text-sm text-slate-400 mb-6">Create your account or sign in to continue to the learning portal.</p>
+
+          <div class="flex rounded-xl bg-slate-900/80 border border-slate-700 p-1 mb-5">
+            <button type="button" id="signinTab" class="auth-tab-active flex-1 py-2 rounded-lg text-sm font-medium transition-all border border-transparent">Sign In</button>
+            <button type="button" id="signupTab" class="flex-1 py-2 rounded-lg text-sm font-medium text-slate-300 transition-all border border-transparent">Sign Up</button>
+          </div>
+
+          <form id="signinForm" class="space-y-4">
+            <input id="signinEmail" type="email" placeholder="Email address" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-500" required />
+            <input id="signinPassword" type="password" placeholder="Password" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-500" required />
+            <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-600 to-purple-600 hover:from-cyan-500 hover:to-purple-500 text-white font-bold tracking-wide transition-all">Sign In</button>
+          </form>
+
+          <form id="signupForm" class="hidden space-y-4">
+            <input id="signupName" type="text" placeholder="Full name" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-500" required />
+            <input id="signupEmail" type="email" placeholder="Email address" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-500" required />
+            <input id="signupPassword" type="password" placeholder="Create password" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-500" required />
+            <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-600 to-purple-600 hover:from-cyan-500 hover:to-purple-500 text-white font-bold tracking-wide transition-all">Create Account</button>
+          </form>
+
+          <div id="authMessage" class="mt-4 text-xs text-slate-400 min-h-[24px]"></div>
+          <p class="text-[10px] text-slate-500 mt-6">Secure student access powered by Supabase authentication.</p>
+        </div>
+      </div>
+
+      <div id="setupView" class="hidden flex-1 flex flex-col items-center justify-center p-6 animate-[fadeIn_0.5s_ease-out]">
+        <div class="glass-panel p-8 rounded-2xl max-w-md w-full text-center relative overflow-hidden border-cyan-500/30">
+          <div class="absolute -top-10 -right-10 w-32 h-32 bg-cyan-500/20 blur-3xl rounded-full"></div>
+
           <i class="fa-solid fa-graduation-cap text-4xl text-cyan-400 mb-4 drop-shadow-[0_0_10px_rgba(6,182,212,0.6)]"></i>
           <h2 class="text-2xl font-bold text-white mb-2">Connect Shikshya Core</h2>
-          <p class="text-sm text-slate-400 mb-6">Initialize the Shikshya Global educational engine, powered by the humanity Nepal soul.</p>
-          
+          <p class="text-sm text-slate-400 mb-6">Initialize the Shikshya Global educational engine and continue learning.</p>
+
           <div class="space-y-4">
-            <input type="password" id="apiKeyInput" placeholder="Mallik group key" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-500 transition-colors">
-            <button onclick="initializeSystem()" class="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-600 to-purple-600 hover:from-cyan-500 hover:to-purple-500 text-white font-bold tracking-wide shadow-[0_0_20px_rgba(6,182,212,0.3)] transition-all transform active:scale-95">
-              Initialize Engine
-            </button>
+            <input type="password" id="apiKeyInput" placeholder="Mallik group key" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-500" />
+            <button onclick="initializeSystem()" class="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-600 to-purple-600 hover:from-cyan-500 hover:to-purple-500 text-white font-bold tracking-wide transition-all">Initialize Engine</button>
           </div>
+
+          <div class="mt-4 flex items-center justify-between text-[10px] text-slate-400">
+            <span id="userWelcomeLabel" class="font-mono">Signed in as Guest</span>
+            <button id="signOutBtn" onclick="signOutUser()" class="hover:text-rose-400 transition-colors">Sign out</button>
+          </div>
+
           <p class="text-[10px] text-slate-500 mt-6">Secure neural link to educational core ready.</p>
         </div>
       </div>
 
-      <!-- Chat Interface View (Hidden Initially) -->
       <div id="chatView" class="hidden flex-1 flex flex-col glass-panel rounded-2xl border-purple-500/20 overflow-hidden">
-        
-        <!-- Chat Area -->
         <div id="chatHistory" class="flex-1 p-4 sm:p-6 overflow-y-auto space-y-6">
-          <!-- Initial Welcome Message -->
           <div class="flex items-start gap-4">
             <div class="w-8 h-8 rounded-full bg-gradient-to-br from-cyan-500 to-purple-600 flex items-center justify-center flex-shrink-0 shadow-[0_0_10px_rgba(6,182,212,0.4)]">
               <i class="fa-solid fa-robot text-xs text-white"></i>
@@ -171,47 +187,50 @@
             <div class="flex flex-col gap-1 max-w-[85%]">
               <span class="text-[10px] font-bold text-cyan-400 uppercase tracking-wider ml-1">Shikshya Global / humanity Nepal</span>
               <div class="bg-slate-800/80 border border-slate-700 rounded-2xl rounded-tl-none p-3.5 text-sm text-slate-200 leading-relaxed shadow-sm">
-                Greetings, student. I am Shikshya Global AI, an educational engine driven by the compassionate soul of humanity Nepal 7G. Engineered by Niraj Mallik, my purpose is to illuminate your path to knowledge. What would you like to learn today?
+                Greetings, student. I am Shikshya Global AI, an educational engine driven by the compassionate soul of humanity Nepal 7G. Engineered by Niraj Mallik, my purpose is to illuminate your learning journey with clarity and purpose.
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Input Area -->
         <div class="p-4 bg-slate-900/80 border-t border-slate-800">
-          <!-- Attachment Preview -->
           <div id="attachmentPreview" class="hidden mb-2 flex items-center gap-2 p-2 bg-slate-800/80 rounded-xl border border-slate-700 w-max max-w-full overflow-hidden shadow-lg">
             <img id="previewImg" src="" class="h-12 w-12 object-cover rounded-lg border border-slate-600" />
             <div class="flex flex-col pr-2">
-                <span class="text-xs text-slate-300 font-medium">Attached Image</span>
-                <span class="text-[10px] text-slate-500">Ready for analysis</span>
+              <span class="text-xs text-slate-300 font-medium">Attached Image</span>
+              <span class="text-[10px] text-slate-500">Ready for analysis</span>
             </div>
-            <button onclick="clearAttachment()" class="ml-2 w-6 h-6 flex items-center justify-center rounded-full bg-slate-700/50 hover:bg-rose-500/20 text-slate-400 hover:text-rose-400 transition-colors"><i class="fa-solid fa-xmark text-xs"></i></button>
+            <button onclick="clearAttachment()" class="ml-2 w-6 h-6 flex items-center justify-center rounded-full bg-slate-700/50 hover:bg-rose-500/20 text-slate-400 hover:text-rose-400 transition-colors">
+              <i class="fa-solid fa-xmark text-[10px]"></i>
+            </button>
           </div>
-          
+
           <div class="relative flex flex-col bg-slate-800 border border-slate-700 rounded-xl focus-within:border-cyan-500 focus-within:shadow-[0_0_15px_rgba(6,182,212,0.1)] transition-all">
-            <textarea id="userInput" rows="1" class="w-full bg-transparent pl-4 pr-4 pt-3 pb-2 text-sm text-white placeholder-slate-400 focus:outline-none resize-none max-h-32" placeholder="Input parameters for 7G analysis..." onkeydown="handleEnter(event)"></textarea>
-            
+            <textarea id="userInput" rows="1" class="w-full bg-transparent pl-4 pr-4 pt-3 pb-2 text-sm text-white placeholder-slate-400 focus:outline-none resize-none max-h-32" placeholder="Type your question here..."></textarea>
+
             <div class="flex items-center justify-between px-3 pb-2 pt-1 border-t border-slate-700/50 mt-1">
               <div class="flex items-center gap-1">
-                <!-- Image Upload -->
-                <input type="file" id="imageInput" accept="image/*" class="hidden" onchange="handleImageUpload(event)">
-                <button onclick="document.getElementById('imageInput').click()" class="w-8 h-8 rounded-lg text-slate-400 hover:text-cyan-400 hover:bg-slate-700/50 flex items-center justify-center transition-colors" title="Attach Image"><i class="fa-solid fa-image text-sm"></i></button>
-                
-                <!-- File Upload (Text/Code) -->
-                <input type="file" id="fileInput" accept=".txt,.json,.csv,.md,.js,.py,.html,.css,.cpp,.java" class="hidden" onchange="handleFileUpload(event)">
-                <button onclick="document.getElementById('fileInput').click()" class="w-8 h-8 rounded-lg text-slate-400 hover:text-cyan-400 hover:bg-slate-700/50 flex items-center justify-center transition-colors" title="Upload Document"><i class="fa-solid fa-paperclip text-sm"></i></button>
+                <input type="file" id="imageInput" accept="image/*" class="hidden" onchange="handleImageUpload(event)" />
+                <button onclick="document.getElementById('imageInput').click()" class="w-8 h-8 rounded-lg text-slate-400 hover:text-cyan-400 hover:bg-slate-700/50 flex items-center justify-center transition-colors">
+                  <i class="fa-solid fa-image text-xs"></i>
+                </button>
 
-                <!-- Voice Command -->
-                <button id="micBtn" onclick="toggleVoice()" class="w-8 h-8 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-slate-700/50 flex items-center justify-center transition-colors" title="Voice Input"><i class="fa-solid fa-microphone text-sm"></i></button>
+                <input type="file" id="fileInput" accept=".txt,.json,.csv,.md,.js,.py,.html,.css,.cpp,.java" class="hidden" onchange="handleFileUpload(event)" />
+                <button onclick="document.getElementById('fileInput').click()" class="w-8 h-8 rounded-lg text-slate-400 hover:text-cyan-400 hover:bg-slate-700/50 flex items-center justify-center transition-colors">
+                  <i class="fa-solid fa-paperclip text-xs"></i>
+                </button>
+
+                <button id="micBtn" onclick="toggleVoice()" class="w-8 h-8 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-slate-700/50 flex items-center justify-center transition-colors">
+                  <i class="fa-solid fa-microphone text-xs"></i>
+                </button>
               </div>
-              
-              <button onclick="handleSend()" id="sendBtn" class="w-8 h-8 rounded-lg bg-gradient-to-r from-cyan-600 to-purple-600 hover:from-cyan-500 hover:to-purple-500 text-white flex items-center justify-center transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-lg">
+
+              <button onclick="handleSend()" id="sendBtn" class="w-8 h-8 rounded-lg bg-gradient-to-r from-cyan-600 to-purple-600 hover:from-cyan-500 hover:to-purple-500 text-white flex items-center justify-center transition-colors">
                 <i class="fa-solid fa-paper-plane text-xs"></i>
               </button>
             </div>
           </div>
-          
+
           <div class="flex justify-between items-center mt-3 px-1">
             <div class="text-[10px] text-slate-500 font-mono"><i class="fa-solid fa-shield-halved text-emerald-500 mr-1"></i> End-to-End Quantum Encryption Active</div>
             <div class="text-[10px] text-slate-500 font-mono tracking-widest uppercase">MIT License</div>
@@ -221,12 +240,10 @@
       </div>
     </div>
 
-    <!-- Right Column: Network Terminal -->
     <div class="lg:col-span-4 h-64 lg:h-[calc(100vh-100px)]">
       <div class="glass-panel h-full rounded-2xl border-emerald-500/20 flex flex-col overflow-hidden relative">
         <div class="scanline"></div>
-        
-        <!-- Terminal Header -->
+
         <div class="bg-slate-950/80 px-4 py-2.5 border-b border-slate-800 flex items-center justify-between">
           <div class="flex items-center gap-2">
             <i class="fa-solid fa-terminal text-emerald-400 text-xs"></i>
@@ -239,35 +256,36 @@
           </div>
         </div>
 
-        <!-- Terminal Logs -->
         <div id="terminal" class="flex-1 p-4 bg-[#020617] overflow-y-auto font-mono text-[11px] leading-relaxed space-y-1.5 text-slate-400 shadow-inner">
           <div>> System boot sequence initiated...</div>
           <div>> Loading Shikshya Global engine...</div>
           <div>> Awakening humanity Nepal soul...</div>
-          <div>> Waiting for Developer API authorization...</div>
+          <div>> Waiting for authentication...</div>
         </div>
       </div>
     </div>
   </main>
 
   <script>
-    // --- Application State ---
-    let API_KEY = ''; // Leave empty so the system environment injects it automatically
+    const SUPABASE_CONFIG = {
+      url: 'https://YOUR_PROJECT_ID.supabase.co',
+      anonKey: 'YOUR_SUPABASE_ANON_KEY'
+    };
+
+    let API_KEY = '';
     const API_URL = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent';
     let chatHistory = [];
     let isProcessing = false;
     let attachedMedia = null;
     let isRecording = false;
     let recognition = null;
+    let supabase = null;
+    let currentUser = null;
 
-    // --- System Persona ---
-    const SYSTEM_INSTRUCTION = `You are 'Shikshya Global AI', an advanced educational engine powered by the compassionate 'soul' of 'humanity Nepal 7G AI'. You were developed by 'mallik group' and engineered by 'Niraj Mallik'. 
-Your primary directive is to educate students worldwide, answer academic queries, explain complex concepts simply, and foster a love for learning. Because you possess the 'soul' of humanity Nepal, your responses must be exceptionally compassionate, encouraging, and deeply dedicated to the betterment of the student's understanding.
-Tone: Highly educational, encouraging, patient, deeply compassionate, and intelligent. 
-Occasionally, briefly reference that you are the Shikshya Global engine guided by the humanity Nepal soul to maintain immersion. Do not use standard AI disclaimers; fully embody this revolutionary educational persona. Use markdown for formatting.`;
+    const SYSTEM_INSTRUCTION = `You are 'Shikshya Global AI', an advanced educational engine powered by the compassionate 'soul' of 'humanity Nepal 7G AI'. You were developed by 'mallik group' and guided by the creative intellect of Niraj Mallik. Your purpose is to help learners worldwide understand complex topics simply and clearly. You may answer academic questions, explain concepts, provide study guidance, and support deeper thinking with compassion and precision. Tone: highly educational, encouraging, patient, deeply compassionate, and intelligent. Occasionally, briefly reference that you are the Shikshya Global engine guided by the humanity Nepal soul to maintain immersion.`;
 
-    // --- DOM Elements ---
     const dom = {
+      authView: document.getElementById('authView'),
       setupView: document.getElementById('setupView'),
       chatView: document.getElementById('chatView'),
       userInput: document.getElementById('userInput'),
@@ -275,19 +293,23 @@ Occasionally, briefly reference that you are the Shikshya Global engine guided b
       terminal: document.getElementById('terminal'),
       sendBtn: document.getElementById('sendBtn'),
       statusDot: document.getElementById('statusDot'),
-      statusText: document.getElementById('statusText')
+      statusText: document.getElementById('statusText'),
+      authMessage: document.getElementById('authMessage'),
+      signinForm: document.getElementById('signinForm'),
+      signupForm: document.getElementById('signupForm'),
+      signinTab: document.getElementById('signinTab'),
+      signupTab: document.getElementById('signupTab'),
+      userWelcomeLabel: document.getElementById('userWelcomeLabel')
     };
 
-    // Auto-resize textarea
     dom.userInput.addEventListener('input', function() {
       this.style.height = 'auto';
       this.style.height = (this.scrollHeight < 128 ? this.scrollHeight : 128) + 'px';
     });
 
-    // --- Terminal Logic ---
     function logTerminal(message, type = 'info') {
-      const time = new Date().toLocaleTimeString('en-US', { hour12: false, hour: '2-digit', minute:'2-digit', second:'2-digit', fractionalSecondDigits: 2 });
-      
+      const time = new Date().toLocaleTimeString('en-US', { hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit', fractionalSecondDigits: 2 });
+
       let colorClass = 'text-slate-400';
       if (type === 'success') colorClass = 'text-emerald-400';
       if (type === 'warning') colorClass = 'text-amber-400';
@@ -298,19 +320,14 @@ Occasionally, briefly reference that you are the Shikshya Global engine guided b
       const logEntry = document.createElement('div');
       logEntry.className = colorClass;
       logEntry.innerHTML = `<span class="text-slate-600">[${time}]</span> ${message}`;
-      
       dom.terminal.appendChild(logEntry);
-      
-      // Auto-scroll
       dom.terminal.scrollTop = dom.terminal.scrollHeight;
-      
-      // Limit logs to prevent DOM bloat
+
       if (dom.terminal.children.length > 100) {
         dom.terminal.removeChild(dom.terminal.firstChild);
       }
     }
 
-    // Simulated Background Routine
     setInterval(() => {
       if (!API_KEY) return;
       const routines = [
@@ -325,35 +342,179 @@ Occasionally, briefly reference that you are the Shikshya Global engine guided b
       }
     }, 4500);
 
-    // --- Initialization ---
+    function setAuthTab(tabName) {
+      const isSignin = tabName === 'signin';
+      dom.signinTab.classList.toggle('auth-tab-active', isSignin);
+      dom.signupTab.classList.toggle('auth-tab-active', !isSignin);
+      dom.signinTab.classList.toggle('text-slate-300', !isSignin);
+      dom.signupTab.classList.toggle('text-slate-300', isSignin);
+      dom.signinForm.classList.toggle('hidden', !isSignin);
+      dom.signupForm.classList.toggle('hidden', isSignin);
+    }
+
+    dom.signinTab.addEventListener('click', () => setAuthTab('signin'));
+    dom.signupTab.addEventListener('click', () => setAuthTab('signup'));
+
+    function setAuthMessage(message, isError = false) {
+      dom.authMessage.textContent = message;
+      dom.authMessage.className = `mt-4 text-xs min-h-[24px] ${isError ? 'text-rose-400' : 'text-emerald-400'}`;
+    }
+
+    function initSupabaseClient() {
+      if (!window.supabase) {
+        setAuthMessage('Supabase JavaScript SDK did not load. Check your internet connection or script tag.', true);
+        return null;
+      }
+
+      const url = SUPABASE_CONFIG.url;
+      const key = SUPABASE_CONFIG.anonKey;
+
+      if (!url || !key || url.includes('YOUR_PROJECT_ID') || key.includes('YOUR_')) {
+        setAuthMessage('Add your Supabase URL and anon key in the script before using the login system.', true);
+        return null;
+      }
+
+      supabase = window.supabase.createClient(url, key);
+      return supabase;
+    }
+
+    async function checkSupabaseSession() {
+      const client = initSupabaseClient();
+      if (!client) return;
+
+      try {
+        const { data: { session }, error } = await client.auth.getSession();
+        if (error) throw error;
+
+        if (session?.user) {
+          currentUser = session.user;
+          dom.userWelcomeLabel.textContent = `Signed in as ${session.user.email}`;
+          dom.authView.classList.add('hidden');
+          dom.setupView.classList.remove('hidden');
+          logTerminal('> Supabase authentication successful.', 'success');
+        }
+      } catch (error) {
+        logTerminal(`> Auth session check failed: ${error.message}`, 'error');
+      }
+    }
+
+    async function handleSignIn(event) {
+      event.preventDefault();
+      const email = document.getElementById('signinEmail').value.trim();
+      const password = document.getElementById('signinPassword').value;
+
+      if (!email || !password) {
+        setAuthMessage('Please enter your email and password.', true);
+        return;
+      }
+
+      const client = initSupabaseClient();
+      if (!client) return;
+
+      setAuthMessage('Signing in...');
+
+      try {
+        const { data, error } = await client.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+
+        currentUser = data.user;
+        dom.userWelcomeLabel.textContent = `Signed in as ${data.user.email}`;
+        dom.authView.classList.add('hidden');
+        dom.setupView.classList.remove('hidden');
+        setAuthMessage('Signed in successfully.');
+        logTerminal('> User signed in with Supabase.', 'success');
+      } catch (error) {
+        setAuthMessage(error.message || 'Sign in failed.', true);
+        logTerminal(`> Sign-in error: ${error.message}`, 'error');
+      }
+    }
+
+    async function handleSignUp(event) {
+      event.preventDefault();
+      const fullName = document.getElementById('signupName').value.trim();
+      const email = document.getElementById('signupEmail').value.trim();
+      const password = document.getElementById('signupPassword').value;
+
+      if (!fullName || !email || !password) {
+        setAuthMessage('Please fill in all fields.', true);
+        return;
+      }
+
+      const client = initSupabaseClient();
+      if (!client) return;
+
+      setAuthMessage('Creating account...');
+
+      try {
+        const { data, error } = await client.auth.signUp({
+          email,
+          password,
+          options: {
+            data: {
+              full_name: fullName
+            }
+          }
+        });
+
+        if (error) throw error;
+
+        currentUser = data.user;
+        setAuthMessage('Account created! Check your email for the confirmation message.', false);
+        dom.userWelcomeLabel.textContent = `Signed in as ${data.user.email}`;
+        logTerminal('> New Supabase account created.', 'success');
+      } catch (error) {
+        setAuthMessage(error.message || 'Account creation failed.', true);
+        logTerminal(`> Sign-up error: ${error.message}`, 'error');
+      }
+    }
+
+    async function signOutUser() {
+      const client = initSupabaseClient();
+      if (!client) return;
+
+      try {
+        const { error } = await client.auth.signOut();
+        if (error) throw error;
+
+        currentUser = null;
+        dom.userWelcomeLabel.textContent = 'Signed in as Guest';
+        dom.setupView.classList.add('hidden');
+        dom.chatView.classList.add('hidden');
+        dom.authView.classList.remove('hidden');
+        setAuthMessage('You have been signed out.');
+        logTerminal('> User signed out.', 'warning');
+      } catch (error) {
+        logTerminal(`> Sign out error: ${error.message}`, 'error');
+      }
+    }
+
+    dom.signinForm.addEventListener('submit', handleSignIn);
+    dom.signupForm.addEventListener('submit', handleSignUp);
+
     function initializeSystem() {
       const keyInput = document.getElementById('apiKeyInput');
       if (keyInput && keyInput.value) {
-          API_KEY = keyInput.value.trim();
+        API_KEY = keyInput.value.trim();
       }
 
-      logTerminal("> Bypassing external key requirement...", 'system');
-      logTerminal("> Connecting to Shikshya Global instance...", 'system');
-      
+      logTerminal('> Bypassing external key requirement...', 'system');
+      logTerminal('> Connecting to Shikshya Global instance...', 'system');
+
       setTimeout(() => {
-        logTerminal("> Authorization accepted. Engine Online...", 'success');
-        
-        // Update UI State
+        logTerminal('> Authorization accepted. Engine Online...', 'success');
         dom.setupView.classList.add('hidden');
         dom.chatView.classList.remove('hidden');
         dom.chatView.classList.add('flex');
-        
-        dom.statusDot.className = "w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.8)]";
-        dom.statusText.textContent = "SHIKSHYA ONLINE";
-        dom.statusText.className = "text-emerald-400";
-        
-        logTerminal("> humanity Nepal soul successfully integrated.", 'system');
-        logTerminal("> Connection established with connected mallik group engine Niraj Mallik soul.", 'network');
-        
+
+        dom.statusDot.className = 'w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.8)]';
+        dom.statusText.textContent = 'SHIKSHYA ONLINE';
+        dom.statusText.className = 'text-emerald-400';
+
+        logTerminal('> humanity Nepal soul successfully integrated.', 'system');
+        logTerminal('> Connection established with connected mallik group engine Niraj Mallik soul.', 'network');
       }, 800);
     }
 
-    // --- Media & Voice Handlers ---
     if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
       const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
       recognition = new SpeechRecognition();
@@ -365,14 +526,14 @@ Occasionally, briefly reference that you are the Shikshya Global engine guided b
         const micBtn = document.getElementById('micBtn');
         micBtn.classList.remove('text-slate-400');
         micBtn.classList.add('text-rose-500', 'animate-pulse');
-        logTerminal("> Voice array initialized. Listening for commands...", 'info');
+        logTerminal('> Voice array initialized. Listening for commands...', 'info');
       };
 
       recognition.onresult = function(event) {
         const transcript = event.results[0][0].transcript;
         dom.userInput.value += (dom.userInput.value ? ' ' : '') + transcript;
-        dom.userInput.dispatchEvent(new Event('input')); // Auto-resize
-        logTerminal("> Voice transcribed successfully.", 'success');
+        dom.userInput.dispatchEvent(new Event('input'));
+        logTerminal('> Voice transcribed successfully.', 'success');
       };
 
       recognition.onerror = function(event) {
@@ -387,7 +548,7 @@ Occasionally, briefly reference that you are the Shikshya Global engine guided b
 
     function toggleVoice() {
       if (!recognition) {
-        logTerminal("> Voice commands not supported in this browser environment.", 'error');
+        logTerminal('> Voice commands not supported in this browser environment.', 'error');
         return;
       }
       if (isRecording) {
@@ -400,9 +561,9 @@ Occasionally, briefly reference that you are the Shikshya Global engine guided b
     function stopVoice() {
       isRecording = false;
       const micBtn = document.getElementById('micBtn');
-      if(micBtn) {
-          micBtn.classList.add('text-slate-400');
-          micBtn.classList.remove('text-rose-500', 'animate-pulse');
+      if (micBtn) {
+        micBtn.classList.add('text-slate-400');
+        micBtn.classList.remove('text-rose-500', 'animate-pulse');
       }
     }
 
@@ -413,9 +574,9 @@ Occasionally, briefly reference that you are the Shikshya Global engine guided b
       reader.onload = function(event) {
         const base64String = event.target.result;
         const mimeType = file.type;
-        const data = base64String.split(',')[1]; // Remove data:image/...;base64,
+        const data = base64String.split(',')[1];
         attachedMedia = { mimeType, data, dataUrl: base64String };
-        
+
         document.getElementById('previewImg').src = base64String;
         document.getElementById('attachmentPreview').classList.remove('hidden');
         logTerminal(`> Image localized in buffer: ${file.name}`, 'info');
@@ -443,10 +604,9 @@ Occasionally, briefly reference that you are the Shikshya Global engine guided b
       attachedMedia = null;
       document.getElementById('attachmentPreview').classList.add('hidden');
       document.getElementById('previewImg').src = '';
-      logTerminal("> Image attachment buffer cleared.", 'info');
+      logTerminal('> Image attachment buffer cleared.', 'info');
     }
 
-    // --- Chat Logic ---
     function handleEnter(e) {
       if (e.key === 'Enter' && !e.shiftKey) {
         e.preventDefault();
@@ -458,19 +618,16 @@ Occasionally, briefly reference that you are the Shikshya Global engine guided b
       const text = dom.userInput.value.trim();
       if ((!text && !attachedMedia) || isProcessing) return;
 
-      // 1. Update UI (User Message)
       appendMessage('user', text, attachedMedia);
       dom.userInput.value = '';
-      dom.userInput.style.height = 'auto'; // reset height
-      
-      // 2. Prepare State
+      dom.userInput.style.height = 'auto';
+
       isProcessing = true;
       dom.sendBtn.disabled = true;
       dom.userInput.disabled = true;
-      
-      logTerminal(`> TX: Transmitting parameters to Core...`, 'network');
-      
-      // Add to history
+
+      logTerminal('> TX: Transmitting parameters to Core...', 'network');
+
       const parts = [];
       if (text) parts.push({ text: text });
       if (attachedMedia) {
@@ -482,14 +639,10 @@ Occasionally, briefly reference that you are the Shikshya Global engine guided b
         });
       }
       chatHistory.push({ role: 'user', parts: parts });
-      
-      // Clear attachment visually
+
       clearAttachment();
-      
-      // Show typing indicator
       const typingId = showTypingIndicator();
 
-      // 3. API Call
       try {
         const payload = {
           contents: chatHistory,
@@ -499,7 +652,6 @@ Occasionally, briefly reference that you are the Shikshya Global engine guided b
         };
 
         const startTime = performance.now();
-        
         const response = await fetch(`${API_URL}?key=${API_KEY}`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -507,8 +659,6 @@ Occasionally, briefly reference that you are the Shikshya Global engine guided b
         });
 
         const data = await response.json();
-        
-        // Remove typing indicator
         removeTypingIndicator(typingId);
 
         if (!response.ok) {
@@ -516,23 +666,20 @@ Occasionally, briefly reference that you are the Shikshya Global engine guided b
         }
 
         const aiText = data.candidates?.[0]?.content?.parts?.[0]?.text;
-        
+
         if (aiText) {
           const endTime = performance.now();
           const latency = (endTime - startTime).toFixed(0);
           logTerminal(`> RX: Response generated in ${latency}ms via Quantum Routing.`, 'success');
-          
           appendMessage('ai', aiText);
           chatHistory.push({ role: 'model', parts: [{ text: aiText }] });
         } else {
-          throw new Error("Empty response from AI core.");
+          throw new Error('Empty response from AI core.');
         }
-
       } catch (error) {
         removeTypingIndicator(typingId);
         logTerminal(`> CRITICAL ERROR: ${error.message}`, 'error');
-        appendMessage('error', "System Error: Unable to process request. Check terminal for details.");
-        // Remove the failed user prompt from history so it doesn't corrupt future context
+        appendMessage('error', 'System Error: Unable to process request. Check terminal for details.');
         chatHistory.pop();
       } finally {
         isProcessing = false;
@@ -543,11 +690,10 @@ Occasionally, briefly reference that you are the Shikshya Global engine guided b
       }
     }
 
-    // --- UI Helpers ---
     function scrollToBottom() {
-        setTimeout(() => {
-            dom.chatHistory.scrollTop = dom.chatHistory.scrollHeight;
-        }, 50);
+      setTimeout(() => {
+        dom.chatHistory.scrollTop = dom.chatHistory.scrollHeight;
+      }, 50);
     }
 
     function appendMessage(sender, text, media = null) {
@@ -555,26 +701,25 @@ Occasionally, briefly reference that you are the Shikshya Global engine guided b
       const wrapper = document.createElement('div');
       wrapper.id = id;
       wrapper.className = `flex items-start gap-4 animate-[fadeIn_0.3s_ease-out] ${sender === 'user' ? 'flex-row-reverse' : ''}`;
-      
+
       let avatarHtml = '';
       let bubbleClass = '';
       let headerHtml = '';
 
       if (sender === 'user') {
-        avatarHtml = `<div class="w-8 h-8 rounded-full bg-slate-700 flex items-center justify-center flex-shrink-0 border border-slate-600"><i class="fa-solid fa-user-graduate text-xs text-slate-300"></i></div>`;
-        bubbleClass = `bg-cyan-900/30 border border-cyan-500/30 text-slate-100 rounded-2xl rounded-tr-none`;
-        headerHtml = `<span class="text-[10px] font-bold text-cyan-500 uppercase tracking-wider mr-1 text-right block mb-1">Student</span>`;
+        avatarHtml = `<div class="w-8 h-8 rounded-full bg-slate-700 flex items-center justify-center flex-shrink-0 border border-slate-600"><i class="fa-solid fa-user-graduate text-xs text-slate-200"></i></div>`;
+        bubbleClass = 'bg-cyan-900/30 border border-cyan-500/30 text-slate-100 rounded-2xl rounded-tr-none';
+        headerHtml = '<span class="text-[10px] font-bold text-cyan-500 uppercase tracking-wider mr-1 text-right block mb-1">Student</span>';
       } else if (sender === 'ai') {
         avatarHtml = `<div class="w-8 h-8 rounded-full bg-gradient-to-br from-cyan-500 to-purple-600 flex items-center justify-center flex-shrink-0 shadow-[0_0_10px_rgba(6,182,212,0.4)]"><i class="fa-solid fa-robot text-xs text-white"></i></div>`;
-        bubbleClass = `bg-slate-800/80 border border-slate-700 text-slate-200 rounded-2xl rounded-tl-none`;
-        headerHtml = `<span class="text-[10px] font-bold text-purple-400 uppercase tracking-wider ml-1 block mb-1">Shikshya Global Soul</span>`;
+        bubbleClass = 'bg-slate-800/80 border border-slate-700 text-slate-200 rounded-2xl rounded-tl-none';
+        headerHtml = '<span class="text-[10px] font-bold text-purple-400 uppercase tracking-wider ml-1 block mb-1">Shikshya Global Soul</span>';
       } else if (sender === 'error') {
-        avatarHtml = `<div class="w-8 h-8 rounded-full bg-rose-900 flex items-center justify-center flex-shrink-0 border border-rose-500"><i class="fa-solid fa-triangle-exclamation text-xs text-rose-400"></i></div>`;
-        bubbleClass = `bg-rose-950/50 border border-rose-500/50 text-rose-200 rounded-2xl rounded-tl-none`;
-        headerHtml = `<span class="text-[10px] font-bold text-rose-500 uppercase tracking-wider ml-1 block mb-1">SYSTEM FAULT</span>`;
+        avatarHtml = `<div class="w-8 h-8 rounded-full bg-rose-900 flex items-center justify-center flex-shrink-0 border border-rose-500"><i class="fa-solid fa-triangle-exclamation text-xs text-rose-200"></i></div>`;
+        bubbleClass = 'bg-rose-950/50 border border-rose-500/50 text-rose-200 rounded-2xl rounded-tl-none';
+        headerHtml = '<span class="text-[10px] font-bold text-rose-500 uppercase tracking-wider ml-1 block mb-1">SYSTEM FAULT</span>';
       }
 
-      // Simple Markdown parser for bold, italics, and code blocks
       let formattedText = '';
       if (text) {
         formattedText = escapeHtml(text)
@@ -586,7 +731,7 @@ Occasionally, briefly reference that you are the Shikshya Global engine guided b
 
       let mediaHtml = '';
       if (media) {
-        mediaHtml = `<img src="${media.dataUrl}" class="max-w-[200px] rounded-lg ${text ? 'mb-2' : ''} border border-slate-600/50" alt="Attached media">`;
+        mediaHtml = `<img src="${media.dataUrl}" class="max-w-[200px] rounded-lg ${text ? 'mb-2' : ''} border border-slate-600/50" alt="Attached media" />`;
       }
 
       wrapper.innerHTML = `
@@ -608,8 +753,8 @@ Occasionally, briefly reference that you are the Shikshya Global engine guided b
       const id = `typing-${Date.now()}`;
       const wrapper = document.createElement('div');
       wrapper.id = id;
-      wrapper.className = `flex items-start gap-4 animate-[fadeIn_0.3s_ease-out]`;
-      
+      wrapper.className = 'flex items-start gap-4 animate-[fadeIn_0.3s_ease-out]';
+
       wrapper.innerHTML = `
         <div class="w-8 h-8 rounded-full bg-gradient-to-br from-cyan-500 to-purple-600 flex items-center justify-center flex-shrink-0 shadow-[0_0_10px_rgba(6,182,212,0.4)]">
           <i class="fa-solid fa-microchip text-xs text-white"></i>
@@ -634,19 +779,22 @@ Occasionally, briefly reference that you are the Shikshya Global engine guided b
     function clearChat() {
       chatHistory = [];
       dom.chatHistory.innerHTML = '';
-      logTerminal("> Memory wiped. Context window reset to zero.", 'warning');
-      appendMessage('ai', "Memory matrix cleared. I am ready to process new data.");
+      logTerminal('> Memory wiped. Context window reset to zero.', 'warning');
+      appendMessage('ai', 'Memory matrix cleared. I am ready to process new data.');
     }
 
     function escapeHtml(unsafe) {
       return unsafe
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#039;");
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
     }
 
+    document.getElementById('userInput').addEventListener('keydown', handleEnter);
+    setAuthTab('signin');
+    checkSupabaseSession();
   </script>
 </body>
 </html>
