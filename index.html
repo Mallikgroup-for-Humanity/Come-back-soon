@@ -139,20 +139,20 @@
           </div>
 
           <form id="signinForm" class="space-y-4">
-            <input id="signinEmail" type="email" placeholder="Email address" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-500" required />
-            <input id="signinPassword" type="password" placeholder="Password" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-500" required />
+            <input id="signinEmail" type="email" placeholder="Email address" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-500" />
+            <input id="signinPassword" type="password" placeholder="Password" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-500" />
             <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-600 to-purple-600 hover:from-cyan-500 hover:to-purple-500 text-white font-bold tracking-wide transition-all">Sign In</button>
           </form>
 
           <form id="signupForm" class="hidden space-y-4">
-            <input id="signupName" type="text" placeholder="Full name" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-500" required />
-            <input id="signupEmail" type="email" placeholder="Email address" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-500" required />
-            <input id="signupPassword" type="password" placeholder="Create password" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-500" required />
+            <input id="signupName" type="text" placeholder="Full name" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-500" />
+            <input id="signupEmail" type="email" placeholder="Email address" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-500" />
+            <input id="signupPassword" type="password" placeholder="Create password" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-500" />
             <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-600 to-purple-600 hover:from-cyan-500 hover:to-purple-500 text-white font-bold tracking-wide transition-all">Create Account</button>
           </form>
 
           <div id="authMessage" class="mt-4 text-xs text-slate-400 min-h-[24px]"></div>
-          <p class="text-[10px] text-slate-500 mt-6">Secure student access powered by Supabase authentication.</p>
+          <p class="text-[10px] text-slate-500 mt-6">Secure student access powered by local account storage and optional Supabase authentication.</p>
         </div>
       </div>
 
@@ -166,7 +166,7 @@
 
           <div class="space-y-4">
             <input type="password" id="apiKeyInput" placeholder="Mallik group key" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-500" />
-            <button onclick="initializeSystem()" class="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-600 to-purple-600 hover:from-cyan-500 hover:to-purple-500 text-white font-bold tracking-wide transition-all">Initialize Engine</button>
+            <button onclick="initializeSystem()" class="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-600 to-purple-600 hover:from-cyan-500 hover:to-purple-500 text-white font-bold tracking-wide transition-all">Initialize System</button>
           </div>
 
           <div class="mt-4 flex items-center justify-between text-[10px] text-slate-400">
@@ -187,7 +187,7 @@
             <div class="flex flex-col gap-1 max-w-[85%]">
               <span class="text-[10px] font-bold text-cyan-400 uppercase tracking-wider ml-1">Shikshya Global / humanity Nepal</span>
               <div class="bg-slate-800/80 border border-slate-700 rounded-2xl rounded-tl-none p-3.5 text-sm text-slate-200 leading-relaxed shadow-sm">
-                Greetings, student. I am Shikshya Global AI, an educational engine driven by the compassionate soul of humanity Nepal 7G. Engineered by Niraj Mallik, my purpose is to illuminate your learning journey with clarity and purpose.
+                Greetings, student. I am Shikshya Global AI, an educational engine driven by the compassionate soul of humanity Nepal 7G. Engineered by Niraj Mallik, my purpose is to illuminate your learning path.
               </div>
             </div>
           </div>
@@ -206,7 +206,7 @@
           </div>
 
           <div class="relative flex flex-col bg-slate-800 border border-slate-700 rounded-xl focus-within:border-cyan-500 focus-within:shadow-[0_0_15px_rgba(6,182,212,0.1)] transition-all">
-            <textarea id="userInput" rows="1" class="w-full bg-transparent pl-4 pr-4 pt-3 pb-2 text-sm text-white placeholder-slate-400 focus:outline-none resize-none max-h-32" placeholder="Type your question here..."></textarea>
+            <textarea id="userInput" rows="1" class="w-full bg-transparent pl-4 pr-4 pt-3 pb-2 text-sm text-white placeholder-slate-400 focus:outline-none resize-none max-h-32" placeholder="Type your message..."></textarea>
 
             <div class="flex items-center justify-between px-3 pb-2 pt-1 border-t border-slate-700/50 mt-1">
               <div class="flex items-center gap-1">
@@ -225,7 +225,7 @@
                 </button>
               </div>
 
-              <button onclick="handleSend()" id="sendBtn" class="w-8 h-8 rounded-lg bg-gradient-to-r from-cyan-600 to-purple-600 hover:from-cyan-500 hover:to-purple-500 text-white flex items-center justify-center transition-colors">
+              <button onclick="handleSend()" id="sendBtn" class="w-8 h-8 rounded-lg bg-gradient-to-r from-cyan-600 to-purple-600 hover:from-cyan-500 hover:to-purple-500 text-white flex items-center justify-center transition-all">
                 <i class="fa-solid fa-paper-plane text-xs"></i>
               </button>
             </div>
@@ -272,6 +272,11 @@
       anonKey: 'YOUR_SUPABASE_ANON_KEY'
     };
 
+    const STORAGE_KEYS = {
+      users: 'shikshya_users_v1',
+      currentUser: 'shikshya_current_user_v1'
+    };
+
     let API_KEY = '';
     const API_URL = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent';
     let chatHistory = [];
@@ -282,7 +287,7 @@
     let supabase = null;
     let currentUser = null;
 
-    const SYSTEM_INSTRUCTION = `You are 'Shikshya Global AI', an advanced educational engine powered by the compassionate 'soul' of 'humanity Nepal 7G AI'. You were developed by 'mallik group' and guided by the creative intellect of Niraj Mallik. Your purpose is to help learners worldwide understand complex topics simply and clearly. You may answer academic questions, explain concepts, provide study guidance, and support deeper thinking with compassion and precision. Tone: highly educational, encouraging, patient, deeply compassionate, and intelligent. Occasionally, briefly reference that you are the Shikshya Global engine guided by the humanity Nepal soul to maintain immersion.`;
+    const SYSTEM_INSTRUCTION = `You are 'Shikshya Global AI', an advanced educational engine powered by the compassionate 'soul' of 'humanity Nepal 7G AI'. You were developed by 'mallik group' and 'Niraj Mallik'. Keep learners engaged, thoughtful, and accessible while providing safe, supportive, and accurate educational guidance.`;
 
     const dom = {
       authView: document.getElementById('authView'),
@@ -360,7 +365,47 @@
       dom.authMessage.className = `mt-4 text-xs min-h-[24px] ${isError ? 'text-rose-400' : 'text-emerald-400'}`;
     }
 
+    function readStoredUsers() {
+      try {
+        const users = JSON.parse(localStorage.getItem(STORAGE_KEYS.users) || '[]');
+        return Array.isArray(users) ? users : [];
+      } catch (error) {
+        return [];
+      }
+    }
+
+    function writeStoredUsers(users) {
+      localStorage.setItem(STORAGE_KEYS.users, JSON.stringify(users));
+    }
+
+    function getStoredCurrentUser() {
+      try {
+        const user = JSON.parse(localStorage.getItem(STORAGE_KEYS.currentUser) || 'null');
+        return user && user.email ? user : null;
+      } catch (error) {
+        return null;
+      }
+    }
+
+    function setStoredCurrentUser(user) {
+      localStorage.setItem(STORAGE_KEYS.currentUser, JSON.stringify(user));
+    }
+
+    function clearStoredCurrentUser() {
+      localStorage.removeItem(STORAGE_KEYS.currentUser);
+    }
+
+    async function sha256(value) {
+      const encoder = new TextEncoder();
+      const data = encoder.encode(value);
+      const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+      return Array.from(new Uint8Array(hashBuffer)).map((byte) => byte.toString(16).padStart(2, '0')).join('');
+    }
+
     function initSupabaseClient() {
+      const hasSupabaseConfig = SUPABASE_CONFIG.url && SUPABASE_CONFIG.anonKey && !SUPABASE_CONFIG.url.includes('YOUR_PROJECT_ID') && !SUPABASE_CONFIG.anonKey.includes('YOUR_');
+      if (!hasSupabaseConfig) return null;
+
       if (!window.supabase) {
         setAuthMessage('Supabase JavaScript SDK did not load. Check your internet connection or script tag.', true);
         return null;
@@ -368,33 +413,37 @@
 
       const url = SUPABASE_CONFIG.url;
       const key = SUPABASE_CONFIG.anonKey;
-
-      if (!url || !key || url.includes('YOUR_PROJECT_ID') || key.includes('YOUR_')) {
-        setAuthMessage('Add your Supabase URL and anon key in the script before using the login system.', true);
-        return null;
-      }
-
       supabase = window.supabase.createClient(url, key);
       return supabase;
     }
 
     async function checkSupabaseSession() {
       const client = initSupabaseClient();
-      if (!client) return;
+      if (client) {
+        try {
+          const { data: { session }, error } = await client.auth.getSession();
+          if (error) throw error;
 
-      try {
-        const { data: { session }, error } = await client.auth.getSession();
-        if (error) throw error;
-
-        if (session?.user) {
-          currentUser = session.user;
-          dom.userWelcomeLabel.textContent = `Signed in as ${session.user.email}`;
-          dom.authView.classList.add('hidden');
-          dom.setupView.classList.remove('hidden');
-          logTerminal('> Supabase authentication successful.', 'success');
+          if (session?.user) {
+            currentUser = session.user;
+            dom.userWelcomeLabel.textContent = `Signed in as ${session.user.email}`;
+            dom.authView.classList.add('hidden');
+            dom.setupView.classList.remove('hidden');
+            logTerminal('> Supabase authentication successful.', 'success');
+            return;
+          }
+        } catch (error) {
+          logTerminal(`> Auth session check failed: ${error.message}`, 'error');
         }
-      } catch (error) {
-        logTerminal(`> Auth session check failed: ${error.message}`, 'error');
+      }
+
+      const savedUser = getStoredCurrentUser();
+      if (savedUser) {
+        currentUser = savedUser;
+        dom.userWelcomeLabel.textContent = `Signed in as ${savedUser.email}`;
+        dom.authView.classList.add('hidden');
+        dom.setupView.classList.remove('hidden');
+        logTerminal('> Local saved session restored.', 'success');
       }
     }
 
@@ -409,24 +458,48 @@
       }
 
       const client = initSupabaseClient();
-      if (!client) return;
+      if (client) {
+        setAuthMessage('Signing in...');
 
-      setAuthMessage('Signing in...');
+        try {
+          const { data, error } = await client.auth.signInWithPassword({ email, password });
+          if (error) throw error;
 
-      try {
-        const { data, error } = await client.auth.signInWithPassword({ email, password });
-        if (error) throw error;
-
-        currentUser = data.user;
-        dom.userWelcomeLabel.textContent = `Signed in as ${data.user.email}`;
-        dom.authView.classList.add('hidden');
-        dom.setupView.classList.remove('hidden');
-        setAuthMessage('Signed in successfully.');
-        logTerminal('> User signed in with Supabase.', 'success');
-      } catch (error) {
-        setAuthMessage(error.message || 'Sign in failed.', true);
-        logTerminal(`> Sign-in error: ${error.message}`, 'error');
+          currentUser = data.user;
+          dom.userWelcomeLabel.textContent = `Signed in as ${data.user.email}`;
+          dom.authView.classList.add('hidden');
+          dom.setupView.classList.remove('hidden');
+          setAuthMessage('Signed in successfully.');
+          logTerminal('> User signed in with Supabase.', 'success');
+          return;
+        } catch (error) {
+          setAuthMessage(error.message || 'Sign in failed.', true);
+          logTerminal(`> Sign-in error: ${error.message}`, 'error');
+          return;
+        }
       }
+
+      const users = readStoredUsers();
+      const userRecord = users.find((user) => user.email.toLowerCase() === email.toLowerCase());
+
+      if (!userRecord) {
+        setAuthMessage('No account found for this email. Please create one first.', true);
+        return;
+      }
+
+      const passwordHash = await sha256(password);
+      if (userRecord.passwordHash !== passwordHash) {
+        setAuthMessage('Incorrect password. Please try again.', true);
+        return;
+      }
+
+      currentUser = { id: userRecord.id, email: userRecord.email, full_name: userRecord.full_name };
+      setStoredCurrentUser(currentUser);
+      dom.userWelcomeLabel.textContent = `Signed in as ${currentUser.email}`;
+      dom.authView.classList.add('hidden');
+      dom.setupView.classList.remove('hidden');
+      setAuthMessage('Signed in successfully.');
+      logTerminal('> Local account sign-in successful.', 'success');
     }
 
     async function handleSignUp(event) {
@@ -441,51 +514,90 @@
       }
 
       const client = initSupabaseClient();
-      if (!client) return;
+      if (client) {
+        setAuthMessage('Creating account...');
 
-      setAuthMessage('Creating account...');
-
-      try {
-        const { data, error } = await client.auth.signUp({
-          email,
-          password,
-          options: {
-            data: {
-              full_name: fullName
+        try {
+          const { data, error } = await client.auth.signUp({
+            email,
+            password,
+            options: {
+              data: {
+                full_name: fullName
+              }
             }
-          }
-        });
+          });
 
-        if (error) throw error;
+          if (error) throw error;
 
-        currentUser = data.user;
-        setAuthMessage('Account created! Check your email for the confirmation message.', false);
-        dom.userWelcomeLabel.textContent = `Signed in as ${data.user.email}`;
-        logTerminal('> New Supabase account created.', 'success');
-      } catch (error) {
-        setAuthMessage(error.message || 'Account creation failed.', true);
-        logTerminal(`> Sign-up error: ${error.message}`, 'error');
+          currentUser = data.user;
+          setAuthMessage('Account created! Check your email for the confirmation message.', false);
+          dom.userWelcomeLabel.textContent = `Signed in as ${data.user.email}`;
+          logTerminal('> New Supabase account created.', 'success');
+          return;
+        } catch (error) {
+          setAuthMessage(error.message || 'Account creation failed.', true);
+          logTerminal(`> Sign-up error: ${error.message}`, 'error');
+          return;
+        }
       }
+
+      const users = readStoredUsers();
+      const normalizedEmail = email.toLowerCase();
+      if (users.some((user) => user.email.toLowerCase() === normalizedEmail)) {
+        setAuthMessage('An account with this email already exists.', true);
+        return;
+      }
+
+      const passwordHash = await sha256(password);
+      const newUser = {
+        id: (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : `local-${Date.now()}-${Math.random().toString(16).slice(2)}`,
+        full_name: fullName,
+        email: normalizedEmail,
+        passwordHash,
+        createdAt: new Date().toISOString()
+      };
+
+      users.push(newUser);
+      writeStoredUsers(users);
+      currentUser = { id: newUser.id, email: newUser.email, full_name: newUser.full_name };
+      setStoredCurrentUser(currentUser);
+      setAuthMessage('Account created successfully. You can now sign in.', false);
+      dom.userWelcomeLabel.textContent = `Signed in as ${newUser.email}`;
+      dom.authView.classList.add('hidden');
+      dom.setupView.classList.remove('hidden');
+      logTerminal('> Local account created successfully.', 'success');
     }
 
     async function signOutUser() {
       const client = initSupabaseClient();
-      if (!client) return;
+      if (client) {
+        try {
+          const { error } = await client.auth.signOut();
+          if (error) throw error;
 
-      try {
-        const { error } = await client.auth.signOut();
-        if (error) throw error;
-
-        currentUser = null;
-        dom.userWelcomeLabel.textContent = 'Signed in as Guest';
-        dom.setupView.classList.add('hidden');
-        dom.chatView.classList.add('hidden');
-        dom.authView.classList.remove('hidden');
-        setAuthMessage('You have been signed out.');
-        logTerminal('> User signed out.', 'warning');
-      } catch (error) {
-        logTerminal(`> Sign out error: ${error.message}`, 'error');
+          currentUser = null;
+          dom.userWelcomeLabel.textContent = 'Signed in as Guest';
+          dom.setupView.classList.add('hidden');
+          dom.chatView.classList.add('hidden');
+          dom.authView.classList.remove('hidden');
+          setAuthMessage('You have been signed out.');
+          logTerminal('> User signed out.', 'warning');
+          return;
+        } catch (error) {
+          logTerminal(`> Sign out error: ${error.message}`, 'error');
+          return;
+        }
       }
+
+      currentUser = null;
+      clearStoredCurrentUser();
+      dom.userWelcomeLabel.textContent = 'Signed in as Guest';
+      dom.setupView.classList.add('hidden');
+      dom.chatView.classList.add('hidden');
+      dom.authView.classList.remove('hidden');
+      setAuthMessage('You have been signed out.');
+      logTerminal('> Local session cleared.', 'warning');
     }
 
     dom.signinForm.addEventListener('submit', handleSignIn);
