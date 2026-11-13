@@ -108,7 +108,6 @@ app.post('/api/chat', chatLimiter, async (req, res) => {
 
     const result = await upstream.json().catch(() => ({}));
     if (!upstream.ok) {
-      // Do not return provider response details or credentials to the browser.
       console.error(`AI provider request failed with status ${upstream.status}`);
       return res.status(502).json({ error: 'The AI service could not complete that request. Please try again.' });
     }
