@@ -1,912 +1,734 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Shikshya Global AI | humanity Nepal Soul by mallik group</title>
-
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            brandDark: '#030712',
-            cardDark: '#0f172a',
-            accentCyan: '#06b6d4',
-            accentPurple: '#8b5cf6',
-          },
-          fontFamily: {
-            sans: ['Outfit', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          }
-        }
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shikshya Nepal | School System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+      :root {
+        --bg: #07111f;
+        --bg-soft: #0f1f32;
+        --panel: rgba(15, 23, 42, 0.8);
+        --panel-strong: #16263f;
+        --line: rgba(148, 163, 184, 0.2);
+        --text: #e2e8f0;
+        --muted: #94a3b8;
+        --brand: #22c55e;
+        --brand-2: #06b6d4;
+        --brand-3: #8b5cf6;
+        --warning: #f59e0b;
+        --danger: #ef4444;
+        --success: #10b981;
       }
-    }
-  </script>
 
-  <style>
-    body {
-      background-color: #030712;
-      color: #f8fafc;
-      overflow-x: hidden;
-      background-image:
-        radial-gradient(circle at 15% 50%, rgba(6, 182, 212, 0.05), transparent 50%),
-        radial-gradient(circle at 85% 30%, rgba(139, 92, 246, 0.05), transparent 50%);
-    }
+      * { box-sizing: border-box; }
 
-    .glass-panel {
-      background: rgba(15, 23, 42, 0.6);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
-    }
+      body {
+        margin: 0;
+        font-family: 'Outfit', sans-serif;
+        background:
+          radial-gradient(circle at top left, rgba(34, 197, 94, 0.15), transparent 20%),
+          radial-gradient(circle at top right, rgba(6, 182, 212, 0.15), transparent 22%),
+          linear-gradient(135deg, #020817 0%, #07111f 35%, #0b1324 100%);
+        color: var(--text);
+      }
 
-    .neon-text-cyan {
-      text-shadow: 0 0 10px rgba(6, 182, 212, 0.5);
-    }
+      .glass {
+        background: rgba(15, 23, 42, 0.72);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid var(--line);
+        box-shadow: 0 10px 35px rgba(15, 23, 42, 0.35);
+      }
 
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
-    ::-webkit-scrollbar-thumb:hover { background: #06b6d4; }
+      .grid-hero {
+        background-image: linear-gradient(135deg, rgba(6, 182, 212, 0.08), rgba(34, 197, 94, 0.06));
+      }
 
-    .scanline {
-      width: 100%;
-      height: 2px;
-      background: rgba(6, 182, 212, 0.3);
-      position: absolute;
-      top: 0;
-      left: 0;
-      animation: scan 4s linear infinite;
-      z-index: 10;
-      pointer-events: none;
-    }
-    @keyframes scan {
-      0% { top: -5%; opacity: 0; }
-      10% { opacity: 1; }
-      90% { opacity: 1; }
-      100% { top: 105%; opacity: 0; }
-    }
+      .tab-btn.active {
+        background: linear-gradient(135deg, rgba(34, 197, 94, 0.2), rgba(6, 182, 212, 0.2));
+        border-color: rgba(34, 197, 94, 0.5);
+      }
 
-    .typing-indicator span {
-      display: inline-block;
-      width: 4px;
-      height: 4px;
-      background-color: #06b6d4;
-      border-radius: 50%;
-      margin: 0 2px;
-      animation: bounce 1.4s infinite ease-in-out both;
-    }
-    .typing-indicator span:nth-child(1) { animation-delay: -0.32s; }
-    .typing-indicator span:nth-child(2) { animation-delay: -0.16s; }
-    @keyframes bounce {
-      0%, 80%, 100% { transform: scale(0); }
-      40% { transform: scale(1); }
-    }
+      .chip {
+        border: 1px solid rgba(255,255,255,0.08);
+        background: rgba(15, 23, 42, 0.7);
+      }
 
-    .auth-tab-active {
-      background: linear-gradient(to right, rgba(6, 182, 212, 0.25), rgba(139, 92, 246, 0.25));
-      border-color: rgba(103, 232, 249, 0.5);
-      color: #fff;
-    }
-  </style>
-</head>
-<body class="min-h-screen flex flex-col font-sans selection:bg-cyan-500/30">
-  <header class="glass-panel sticky top-0 z-50 border-b border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
-      <div class="flex items-center gap-4">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-purple-600 flex items-center justify-center shadow-[0_0_15px_rgba(6,182,212,0.4)]">
-          <i class="fa-solid fa-graduation-cap text-white text-xl"></i>
-        </div>
-        <div>
-          <h1 class="text-xl font-bold tracking-tight text-white neon-text-cyan flex items-center gap-2">
-            Shikshya Global AI <span class="px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300 text-[10px] border border-purple-500/40 font-mono tracking-widest">humanity Nepal Soul</span>
-          </h1>
-          <p class="text-[10px] text-slate-400 font-medium uppercase tracking-wider">by mallik group &bull; Dev: Niraj Mallik</p>
-        </div>
-      </div>
+      .status-dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        display: inline-block;
+        background: var(--success);
+        box-shadow: 0 0 12px rgba(16, 185, 129, 0.7);
+      }
 
-      <div class="hidden sm:flex items-center gap-3 text-xs font-mono">
-        <div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-900 border border-slate-700">
-          <div id="statusDot" class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></div>
-          <span id="statusText" class="text-slate-300">AWAITING API KEY</span>
-        </div>
-      </div>
-    </div>
-  </header>
+      .hide { display: none !important; }
 
-  <main class="flex-1 max-w-7xl mx-auto w-full p-4 grid grid-cols-1 lg:grid-cols-12 gap-6 relative">
-    <div class="lg:col-span-8 flex flex-col h-[calc(100vh-100px)]">
-      <div id="authView" class="flex-1 flex flex-col items-center justify-center p-6 animate-[fadeIn_0.5s_ease-out]">
-        <div class="glass-panel p-8 rounded-2xl max-w-md w-full text-center relative overflow-hidden border-cyan-500/30">
-          <div class="absolute -top-10 -right-10 w-32 h-32 bg-cyan-500/20 blur-3xl rounded-full"></div>
+      .soft-scroll::-webkit-scrollbar { width: 8px; }
+      .soft-scroll::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.6); }
+      .soft-scroll::-webkit-scrollbar-thumb {
+        background: rgba(148, 163, 184, 0.35);
+        border-radius: 999px;
+      }
 
-          <i class="fa-solid fa-user-shield text-4xl text-cyan-400 mb-4 drop-shadow-[0_0_10px_rgba(6,182,212,0.6)]"></i>
-          <h2 class="text-2xl font-bold text-white mb-2">Welcome to Shikshya</h2>
-          <p class="text-sm text-slate-400 mb-6">Create your account or sign in to continue to the learning portal.</p>
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        border-radius: 999px;
+        padding: 6px 10px;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
 
-          <div class="flex rounded-xl bg-slate-900/80 border border-slate-700 p-1 mb-5">
-            <button type="button" id="signinTab" class="auth-tab-active flex-1 py-2 rounded-lg text-sm font-medium transition-all border border-transparent">Sign In</button>
-            <button type="button" id="signupTab" class="flex-1 py-2 rounded-lg text-sm font-medium text-slate-300 transition-all border border-transparent">Sign Up</button>
-          </div>
-
-          <form id="signinForm" class="space-y-4">
-            <input id="signinEmail" type="email" placeholder="Email address" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-500" />
-            <input id="signinPassword" type="password" placeholder="Password" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-500" />
-            <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-600 to-purple-600 hover:from-cyan-500 hover:to-purple-500 text-white font-bold tracking-wide transition-all">Sign In</button>
-          </form>
-
-          <form id="signupForm" class="hidden space-y-4">
-            <input id="signupName" type="text" placeholder="Full name" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-500" />
-            <input id="signupEmail" type="email" placeholder="Email address" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-500" />
-            <input id="signupPassword" type="password" placeholder="Create password" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-500" />
-            <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-600 to-purple-600 hover:from-cyan-500 hover:to-purple-500 text-white font-bold tracking-wide transition-all">Create Account</button>
-          </form>
-
-          <div id="authMessage" class="mt-4 text-xs text-slate-400 min-h-[24px]"></div>
-          <p class="text-[10px] text-slate-500 mt-6">Secure student access powered by local account storage and optional Supabase authentication.</p>
-        </div>
-      </div>
-
-      <div id="setupView" class="hidden flex-1 flex flex-col items-center justify-center p-6 animate-[fadeIn_0.5s_ease-out]">
-        <div class="glass-panel p-8 rounded-2xl max-w-md w-full text-center relative overflow-hidden border-cyan-500/30">
-          <div class="absolute -top-10 -right-10 w-32 h-32 bg-cyan-500/20 blur-3xl rounded-full"></div>
-
-          <i class="fa-solid fa-graduation-cap text-4xl text-cyan-400 mb-4 drop-shadow-[0_0_10px_rgba(6,182,212,0.6)]"></i>
-          <h2 class="text-2xl font-bold text-white mb-2">Connect Shikshya Core</h2>
-          <p class="text-sm text-slate-400 mb-6">Initialize the Shikshya Global educational engine and continue learning.</p>
-
-          <div class="space-y-4">
-            <input type="password" id="apiKeyInput" placeholder="Mallik group key" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-500" />
-            <button onclick="initializeSystem()" class="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-600 to-purple-600 hover:from-cyan-500 hover:to-purple-500 text-white font-bold tracking-wide transition-all">Initialize System</button>
-          </div>
-
-          <div class="mt-4 flex items-center justify-between text-[10px] text-slate-400">
-            <span id="userWelcomeLabel" class="font-mono">Signed in as Guest</span>
-            <button id="signOutBtn" onclick="signOutUser()" class="hover:text-rose-400 transition-colors">Sign out</button>
-          </div>
-
-          <p class="text-[10px] text-slate-500 mt-6">Secure neural link to educational core ready.</p>
-        </div>
-      </div>
-
-      <div id="chatView" class="hidden flex-1 flex flex-col glass-panel rounded-2xl border-purple-500/20 overflow-hidden">
-        <div id="chatHistory" class="flex-1 p-4 sm:p-6 overflow-y-auto space-y-6">
-          <div class="flex items-start gap-4">
-            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-cyan-500 to-purple-600 flex items-center justify-center flex-shrink-0 shadow-[0_0_10px_rgba(6,182,212,0.4)]">
-              <i class="fa-solid fa-robot text-xs text-white"></i>
+      .grade-card {
+        background: linear-gradient(135deg, rgba(6, 182, 212, 0.12), rgba(139, 92, 246, 0.08));
+      }
+    </style>
+  </head>
+  <body class="min-h-screen text-slate-100">
+    <div class="max-w-7xl mx-auto px-4 py-6 md:px-6">
+      <header class="glass rounded-2xl px-4 py-3 md:px-6 sticky top-4 z-40">
+        <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500 via-cyan-500 to-violet-500 flex items-center justify-center shadow-lg shadow-cyan-500/20">
+              <i class="fa-solid fa-school text-white text-xl"></i>
             </div>
-            <div class="flex flex-col gap-1 max-w-[85%]">
-              <span class="text-[10px] font-bold text-cyan-400 uppercase tracking-wider ml-1">Shikshya Global / humanity Nepal</span>
-              <div class="bg-slate-800/80 border border-slate-700 rounded-2xl rounded-tl-none p-3.5 text-sm text-slate-200 leading-relaxed shadow-sm">
-                Greetings, student. I am Shikshya Global AI, an educational engine driven by the compassionate soul of humanity Nepal 7G. Engineered by Niraj Mallik, my purpose is to illuminate your learning path.
+            <div>
+              <h1 class="text-xl font-bold leading-tight">Shikshya Nepal</h1>
+              <p class="text-[10px] uppercase tracking-[0.2em] text-slate-400">Smart School System</p>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-3 md:justify-end">
+            <div class="chip rounded-full px-3 py-1.5 text-xs text-slate-300 font-medium flex items-center gap-2">
+              <span class="status-dot"></span>
+              <span data-i18n="systemOnline">System Online</span>
+            </div>
+            <div class="flex items-center gap-2 rounded-full border border-slate-700 bg-slate-900/70 px-2 py-1.5">
+              <button id="langEnBtn" class="lang-btn rounded-full px-2.5 py-1 text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">EN</button>
+              <button id="langNeBtn" class="lang-btn rounded-full px-2.5 py-1 text-xs font-semibold text-slate-300 border border-slate-700">ने</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="mt-6">
+        <section id="authSection" class="grid-hero glass rounded-3xl p-5 md:p-8">
+          <div class="grid gap-6 lg:grid-cols-[1.2fr_1.1fr] lg:items-center">
+            <div>
+              <span class="badge bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">
+                <i class="fa-solid fa-star"></i>
+                <span data-i18n="schoolPlatform">School Platform</span>
+              </span>
+
+              <h2 class="mt-4 text-3xl md:text-5xl font-extrabold leading-tight">
+                <span data-i18n="heroTitleMain">Education that empowers</span>
+                <span class="block text-emerald-300" data-i18n="heroTitleAccent">every student in Nepal</span>
+              </h2>
+
+              <p class="mt-4 max-w-xl text-slate-300 text-base md:text-lg" data-i18n="heroDescription">
+                A modern school system with teacher and student access, digital attendance, subject tracking, coding learning, and a smart support assistant for schools across Nepal.
+              </p>
+
+              <div class="mt-6 flex flex-wrap gap-3">
+                <div class="chip rounded-2xl px-4 py-2 text-sm text-slate-200">
+                  <i class="fa-solid fa-user-check mr-2 text-emerald-400"></i>
+                  <span data-i18n="attendance">Attendance</span>
+                </div>
+                <div class="chip rounded-2xl px-4 py-2 text-sm text-slate-200">
+                  <i class="fa-solid fa-chalkboard-user mr-2 text-cyan-400"></i>
+                  <span data-i18n="classes">Classes</span>
+                </div>
+                <div class="chip rounded-2xl px-4 py-2 text-sm text-slate-200">
+                  <i class="fa-solid fa-code mr-2 text-violet-400"></i>
+                  <span data-i18n="coding">Coding</span>
+                </div>
               </div>
             </div>
-          </div>
-        </div>
 
-        <div class="p-4 bg-slate-900/80 border-t border-slate-800">
-          <div id="attachmentPreview" class="hidden mb-2 flex items-center gap-2 p-2 bg-slate-800/80 rounded-xl border border-slate-700 w-max max-w-full overflow-hidden shadow-lg">
-            <img id="previewImg" src="" class="h-12 w-12 object-cover rounded-lg border border-slate-600" />
-            <div class="flex flex-col pr-2">
-              <span class="text-xs text-slate-300 font-medium">Attached Image</span>
-              <span class="text-[10px] text-slate-500">Ready for analysis</span>
-            </div>
-            <button onclick="clearAttachment()" class="ml-2 w-6 h-6 flex items-center justify-center rounded-full bg-slate-700/50 hover:bg-rose-500/20 text-slate-400 hover:text-rose-400 transition-colors">
-              <i class="fa-solid fa-xmark text-[10px]"></i>
-            </button>
-          </div>
-
-          <div class="relative flex flex-col bg-slate-800 border border-slate-700 rounded-xl focus-within:border-cyan-500 focus-within:shadow-[0_0_15px_rgba(6,182,212,0.1)] transition-all">
-            <textarea id="userInput" rows="1" class="w-full bg-transparent pl-4 pr-4 pt-3 pb-2 text-sm text-white placeholder-slate-400 focus:outline-none resize-none max-h-32" placeholder="Type your message..."></textarea>
-
-            <div class="flex items-center justify-between px-3 pb-2 pt-1 border-t border-slate-700/50 mt-1">
-              <div class="flex items-center gap-1">
-                <input type="file" id="imageInput" accept="image/*" class="hidden" onchange="handleImageUpload(event)" />
-                <button onclick="document.getElementById('imageInput').click()" class="w-8 h-8 rounded-lg text-slate-400 hover:text-cyan-400 hover:bg-slate-700/50 flex items-center justify-center transition-colors">
-                  <i class="fa-solid fa-image text-xs"></i>
+            <div class="glass rounded-3xl p-4 md:p-6 border border-slate-700/80">
+              <div class="flex w-full rounded-2xl border border-slate-700 bg-slate-900/60 p-1 mb-5">
+                <button id="teacherTabBtn" class="tab-btn active flex-1 rounded-xl py-3 text-sm font-semibold border border-transparent text-emerald-200">
+                  <i class="fa-solid fa-chalkboard-user mr-2"></i>
+                  <span data-i18n="teacherLogin">Teacher Login</span>
                 </button>
-
-                <input type="file" id="fileInput" accept=".txt,.json,.csv,.md,.js,.py,.html,.css,.cpp,.java" class="hidden" onchange="handleFileUpload(event)" />
-                <button onclick="document.getElementById('fileInput').click()" class="w-8 h-8 rounded-lg text-slate-400 hover:text-cyan-400 hover:bg-slate-700/50 flex items-center justify-center transition-colors">
-                  <i class="fa-solid fa-paperclip text-xs"></i>
-                </button>
-
-                <button id="micBtn" onclick="toggleVoice()" class="w-8 h-8 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-slate-700/50 flex items-center justify-center transition-colors">
-                  <i class="fa-solid fa-microphone text-xs"></i>
+                <button id="studentTabBtn" class="tab-btn flex-1 rounded-xl py-3 text-sm font-semibold border border-transparent text-slate-300">
+                  <i class="fa-solid fa-user-graduate mr-2"></i>
+                  <span data-i18n="studentLogin">Student Login</span>
                 </button>
               </div>
 
-              <button onclick="handleSend()" id="sendBtn" class="w-8 h-8 rounded-lg bg-gradient-to-r from-cyan-600 to-purple-600 hover:from-cyan-500 hover:to-purple-500 text-white flex items-center justify-center transition-all">
-                <i class="fa-solid fa-paper-plane text-xs"></i>
+              <form id="teacherLoginForm" class="space-y-4">
+                <div>
+                  <label class="block text-xs uppercase tracking-[0.15em] text-slate-400 mb-2" data-i18n="teacherEmail">Teacher Email</label>
+                  <input id="teacherEmail" type="email" class="w-full rounded-2xl border border-slate-700 bg-slate-950/70 px-4 py-3 text-sm text-white outline-none focus:border-emerald-400" placeholder="teacher@school.edu.np" />
+                </div>
+                <div>
+                  <label class="block text-xs uppercase tracking-[0.15em] text-slate-400 mb-2" data-i18n="teacherPassword">Password</label>
+                  <input id="teacherPassword" type="password" class="w-full rounded-2xl border border-slate-700 bg-slate-950/70 px-4 py-3 text-sm text-white outline-none focus:border-emerald-400" placeholder="••••••••" />
+                </div>
+                <button type="submit" class="w-full rounded-2xl bg-gradient-to-r from-emerald-500 to-cyan-500 text-white font-bold py-3 hover:brightness-110 transition-all">
+                  <span data-i18n="signInToPortal">Sign In to Portal</span>
+                </button>
+              </form>
+
+              <form id="studentLoginForm" class="space-y-4 hide">
+                <div>
+                  <label class="block text-xs uppercase tracking-[0.15em] text-slate-400 mb-2" data-i18n="studentEmail">Student Email</label>
+                  <input id="studentEmail" type="email" class="w-full rounded-2xl border border-slate-700 bg-slate-950/70 px-4 py-3 text-sm text-white outline-none focus:border-cyan-400" placeholder="student@school.edu.np" />
+                </div>
+                <div>
+                  <label class="block text-xs uppercase tracking-[0.15em] text-slate-400 mb-2" data-i18n="studentPassword">Password</label>
+                  <input id="studentPassword" type="password" class="w-full rounded-2xl border border-slate-700 bg-slate-950/70 px-4 py-3 text-sm text-white outline-none focus:border-cyan-400" placeholder="••••••••" />
+                </div>
+                <button type="submit" class="w-full rounded-2xl bg-gradient-to-r from-cyan-500 to-violet-500 text-white font-bold py-3 hover:brightness-110 transition-all">
+                  <span data-i18n="enterStudentPortal">Enter Student Portal</span>
+                </button>
+              </form>
+
+              <div class="mt-4 flex items-center justify-between gap-3 rounded-2xl border border-slate-700 bg-slate-900/60 p-3 text-xs text-slate-300">
+                <span data-i18n="demoAccess">Demo access:</span>
+                <button id="demoTeacherBtn" class="rounded-xl border border-emerald-500/25 bg-emerald-500/10 text-emerald-200 px-3 py-1.5 font-semibold">Teacher</button>
+                <button id="demoStudentBtn" class="rounded-xl border border-cyan-500/25 bg-cyan-500/10 text-cyan-200 px-3 py-1.5 font-semibold">Student</button>
+              </div>
+
+              <p id="authMessage" class="mt-4 min-h-[24px] text-xs text-emerald-300"></p>
+            </div>
+          </div>
+        </section>
+
+        <section id="dashboardSection" class="hide mt-7">
+          <div class="mb-5 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+            <div>
+              <p class="text-xs uppercase tracking-[0.2em] text-slate-400" data-i18n="welcomeBack">Welcome Back</p>
+              <h3 id="userGreeting" class="mt-1 text-2xl md:text-3xl font-extrabold">Teacher Dashboard</h3>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <button class="rounded-2xl border border-slate-700 bg-slate-900/60 px-4 py-2 text-sm text-slate-200">
+                <i class="fa-solid fa-bell mr-2 text-amber-400"></i>
+                <span data-i18n="notifications">Notifications</span>
+              </button>
+              <button id="signOutBtn" class="rounded-2xl border border-rose-500/30 bg-rose-500/10 px-4 py-2 text-sm text-rose-200">
+                <i class="fa-solid fa-arrow-right-from-bracket mr-2"></i>
+                <span data-i18n="signOut">Sign Out</span>
               </button>
             </div>
           </div>
 
-          <div class="flex justify-between items-center mt-3 px-1">
-            <div class="text-[10px] text-slate-500 font-mono"><i class="fa-solid fa-shield-halved text-emerald-500 mr-1"></i> End-to-End Quantum Encryption Active</div>
-            <div class="text-[10px] text-slate-500 font-mono tracking-widest uppercase">MIT License</div>
-            <button onclick="clearChat()" class="text-[10px] text-slate-400 hover:text-rose-400 transition-colors"><i class="fa-solid fa-trash mr-1"></i> Clear Memory</button>
+          <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+            <div class="glass rounded-3xl p-5 grade-card">
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-slate-300 text-sm" data-i18n="totalStudents">Total Students</p>
+                  <h4 id="totalStudentsCount" class="mt-3 text-3xl font-extrabold text-white">426</h4>
+                </div>
+                <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 flex items-center justify-center text-emerald-300">
+                  <i class="fa-solid fa-user-graduate"></i>
+                </div>
+              </div>
+            </div>
+
+            <div class="glass rounded-3xl p-5 grade-card">
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-slate-300 text-sm" data-i18n="presentToday">Present Today</p>
+                  <h4 id="presentTodayCount" class="mt-3 text-3xl font-extrabold text-white">389</h4>
+                </div>
+                <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 flex items-center justify-center text-cyan-300">
+                  <i class="fa-solid fa-circle-check"></i>
+                </div>
+              </div>
+            </div>
+
+            <div class="glass rounded-3xl p-5 grade-card">
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-slate-300 text-sm" data-i18n="activeClasses">Active Classes</p>
+                  <h4 id="activeClassesCount" class="mt-3 text-3xl font-extrabold text-white">18</h4>
+                </div>
+                <div class="w-12 h-12 rounded-2xl bg-violet-500/15 flex items-center justify-center text-violet-300">
+                  <i class="fa-solid fa-school"></i>
+                </div>
+              </div>
+            </div>
+
+            <div class="glass rounded-3xl p-5 grade-card">
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-slate-300 text-sm" data-i18n="codingProgress">Coding Progress</p>
+                  <h4 id="codingProgressCount" class="mt-3 text-3xl font-extrabold text-white">84%</h4>
+                </div>
+                <div class="w-12 h-12 rounded-2xl bg-amber-500/15 flex items-center justify-center text-amber-300">
+                  <i class="fa-solid fa-code"></i>
+                </div>
+              </div>
+            </div>
           </div>
-        </div>
-      </div>
+
+          <div class="mt-7 grid gap-6 xl:grid-cols-[1.4fr_1fr]">
+            <div class="space-y-6">
+              <section class="glass rounded-3xl p-5 md:p-6">
+                <div class="flex items-center justify-between mb-4">
+                  <h4 class="text-xl font-bold" data-i18n="attendanceOverview">Attendance Overview</h4>
+                  <span class="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs text-emerald-200 uppercase tracking-[0.15em]">94%</span>
+                </div>
+
+                <div class="overflow-hidden rounded-2xl border border-slate-700">
+                  <table class="w-full text-left text-sm">
+                    <thead class="bg-slate-900/80 text-slate-300">
+                      <tr>
+                        <th class="px-4 py-3 font-medium" data-i18n="studentName">Student Name</th>
+                        <th class="px-4 py-3 font-medium" data-i18n="className">Class</th>
+                        <th class="px-4 py-3 font-medium" data-i18n="status">Status</th>
+                        <th class="px-4 py-3 font-medium" data-i18n="time">Time</th>
+                      </tr>
+                    </thead>
+                    <tbody id="attendanceTableBody" class="divide-y divide-slate-800 bg-slate-950/30"></tbody>
+                  </table>
+                </div>
+              </section>
+
+              <section class="glass rounded-3xl p-5 md:p-6">
+                <div class="flex items-center justify-between mb-4">
+                  <h4 class="text-xl font-bold" data-i18n="classSchedule">Class Schedule</h4>
+                  <button class="rounded-xl border border-slate-700 bg-slate-900/70 px-3 py-1.5 text-xs text-slate-300">
+                    <span data-i18n="thisWeek">This Week</span>
+                  </button>
+                </div>
+
+                <div id="scheduleGrid" class="grid gap-3 sm:grid-cols-2"></div>
+              </section>
+            </div>
+
+            <div class="space-y-6">
+              <section class="glass rounded-3xl p-5 md:p-6">
+                <div class="flex items-center justify-between mb-4">
+                  <h4 class="text-xl font-bold" data-i18n="subjects">Subjects</h4>
+                  <span class="text-xs text-slate-400" data-i18n="liveProgress">Live Progress</span>
+                </div>
+                <div id="subjectList" class="space-y-4"></div>
+              </section>
+
+              <section class="glass rounded-3xl p-5 md:p-6">
+                <div class="flex items-center justify-between mb-4">
+                  <h4 class="text-xl font-bold" data-i18n="smartAssistant">Smart Assistant</h4>
+                  <span class="badge bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">
+                    <i class="fa-solid fa-robot"></i>
+                    Agentic
+                  </span>
+                </div>
+
+                <div class="space-y-3 h-64 overflow-y-auto soft-scroll rounded-2xl border border-slate-700 bg-slate-950/45 p-3" id="assistantMessages"></div>
+
+                <div class="mt-4 flex flex-wrap gap-2">
+                  <button class="assistant-prompt rounded-xl border border-slate-700 bg-slate-900/70 px-3 py-2 text-xs text-slate-200" data-prompt="Show today attendance">Attendance</button>
+                  <button class="assistant-prompt rounded-xl border border-slate-700 bg-slate-900/70 px-3 py-2 text-xs text-slate-200" data-prompt="Give me coding practice">Coding</button>
+                  <button class="assistant-prompt rounded-xl border border-slate-700 bg-slate-900/70 px-3 py-2 text-xs text-slate-200" data-prompt="List class homework">Homework</button>
+                </div>
+
+                <div class="mt-4 flex items-center gap-2">
+                  <input id="assistantInput" type="text" class="flex-1 rounded-2xl border border-slate-700 bg-slate-950/70 px-4 py-3 text-sm text-white outline-none focus:border-cyan-400" placeholder="Ask the school assistant..." />
+                  <button id="assistantSendBtn" class="rounded-2xl bg-gradient-to-r from-cyan-500 to-violet-500 px-4 py-3 text-sm font-semibold text-white">
+                    <i class="fa-solid fa-paper-plane"></i>
+                  </button>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <section class="mt-7 glass rounded-3xl p-5 md:p-6">
+            <div class="flex items-center justify-between mb-5">
+              <h4 class="text-2xl font-bold" data-i18n="codingLearningHub">Coding Learning Hub</h4>
+              <span class="badge bg-violet-500/10 text-violet-200 border border-violet-500/20">
+                <i class="fa-solid fa-code"></i>
+                <span data-i18n="studentsCanLearn">Students can learn</span>
+              </span>
+            </div>
+
+            <div id="codingLessons" class="grid gap-4 md:grid-cols-2 xl:grid-cols-4"></div>
+          </section>
+        </section>
+      </main>
     </div>
 
-    <div class="lg:col-span-4 h-64 lg:h-[calc(100vh-100px)]">
-      <div class="glass-panel h-full rounded-2xl border-emerald-500/20 flex flex-col overflow-hidden relative">
-        <div class="scanline"></div>
-
-        <div class="bg-slate-950/80 px-4 py-2.5 border-b border-slate-800 flex items-center justify-between">
-          <div class="flex items-center gap-2">
-            <i class="fa-solid fa-terminal text-emerald-400 text-xs"></i>
-            <span class="text-xs font-mono font-bold text-emerald-400 tracking-widest">MALLIK-OS TERMINAL</span>
-          </div>
-          <div class="flex gap-1.5">
-            <div class="w-2.5 h-2.5 rounded-full bg-rose-500/20 border border-rose-500"></div>
-            <div class="w-2.5 h-2.5 rounded-full bg-amber-500/20 border border-amber-500"></div>
-            <div class="w-2.5 h-2.5 rounded-full bg-emerald-500/20 border border-emerald-500"></div>
-          </div>
-        </div>
-
-        <div id="terminal" class="flex-1 p-4 bg-[#020617] overflow-y-auto font-mono text-[11px] leading-relaxed space-y-1.5 text-slate-400 shadow-inner">
-          <div>> System boot sequence initiated...</div>
-          <div>> Loading Shikshya Global engine...</div>
-          <div>> Awakening humanity Nepal soul...</div>
-          <div>> Waiting for authentication...</div>
-        </div>
-      </div>
-    </div>
-  </main>
-
-  <script>
-    const SUPABASE_CONFIG = {
-      url: 'https://YOUR_PROJECT_ID.supabase.co',
-      anonKey: 'YOUR_SUPABASE_ANON_KEY'
-    };
-
-    const STORAGE_KEYS = {
-      users: 'shikshya_users_v1',
-      currentUser: 'shikshya_current_user_v1'
-    };
-
-    let API_KEY = '';
-    const API_URL = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent';
-    let chatHistory = [];
-    let isProcessing = false;
-    let attachedMedia = null;
-    let isRecording = false;
-    let recognition = null;
-    let supabase = null;
-    let currentUser = null;
-
-    const SYSTEM_INSTRUCTION = `You are 'Shikshya Global AI', an advanced educational engine powered by the compassionate 'soul' of 'humanity Nepal 7G AI'. You were developed by 'mallik group' and 'Niraj Mallik'. Keep learners engaged, thoughtful, and accessible while providing safe, supportive, and accurate educational guidance.`;
-
-    const dom = {
-      authView: document.getElementById('authView'),
-      setupView: document.getElementById('setupView'),
-      chatView: document.getElementById('chatView'),
-      userInput: document.getElementById('userInput'),
-      chatHistory: document.getElementById('chatHistory'),
-      terminal: document.getElementById('terminal'),
-      sendBtn: document.getElementById('sendBtn'),
-      statusDot: document.getElementById('statusDot'),
-      statusText: document.getElementById('statusText'),
-      authMessage: document.getElementById('authMessage'),
-      signinForm: document.getElementById('signinForm'),
-      signupForm: document.getElementById('signupForm'),
-      signinTab: document.getElementById('signinTab'),
-      signupTab: document.getElementById('signupTab'),
-      userWelcomeLabel: document.getElementById('userWelcomeLabel')
-    };
-
-    dom.userInput.addEventListener('input', function() {
-      this.style.height = 'auto';
-      this.style.height = (this.scrollHeight < 128 ? this.scrollHeight : 128) + 'px';
-    });
-
-    function logTerminal(message, type = 'info') {
-      const time = new Date().toLocaleTimeString('en-US', { hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit', fractionalSecondDigits: 2 });
-
-      let colorClass = 'text-slate-400';
-      if (type === 'success') colorClass = 'text-emerald-400';
-      if (type === 'warning') colorClass = 'text-amber-400';
-      if (type === 'error') colorClass = 'text-rose-400';
-      if (type === 'system') colorClass = 'text-cyan-400';
-      if (type === 'network') colorClass = 'text-purple-400';
-
-      const logEntry = document.createElement('div');
-      logEntry.className = colorClass;
-      logEntry.innerHTML = `<span class="text-slate-600">[${time}]</span> ${message}`;
-      dom.terminal.appendChild(logEntry);
-      dom.terminal.scrollTop = dom.terminal.scrollHeight;
-
-      if (dom.terminal.children.length > 100) {
-        dom.terminal.removeChild(dom.terminal.firstChild);
-      }
-    }
-
-    setInterval(() => {
-      if (!API_KEY) return;
-      const routines = [
-        "> Syncing with global educational databases...",
-        "> humanity Nepal soul resonance nominal...",
-        "> Compiling student query vectors...",
-        "> 7G Core temperature nominal (2.4mK)...",
-        "> Preparing empathetic response matrices..."
-      ];
-      if (Math.random() > 0.7) {
-        logTerminal(routines[Math.floor(Math.random() * routines.length)], 'info');
-      }
-    }, 4500);
-
-    function setAuthTab(tabName) {
-      const isSignin = tabName === 'signin';
-      dom.signinTab.classList.toggle('auth-tab-active', isSignin);
-      dom.signupTab.classList.toggle('auth-tab-active', !isSignin);
-      dom.signinTab.classList.toggle('text-slate-300', !isSignin);
-      dom.signupTab.classList.toggle('text-slate-300', isSignin);
-      dom.signinForm.classList.toggle('hidden', !isSignin);
-      dom.signupForm.classList.toggle('hidden', isSignin);
-    }
-
-    dom.signinTab.addEventListener('click', () => setAuthTab('signin'));
-    dom.signupTab.addEventListener('click', () => setAuthTab('signup'));
-
-    function setAuthMessage(message, isError = false) {
-      dom.authMessage.textContent = message;
-      dom.authMessage.className = `mt-4 text-xs min-h-[24px] ${isError ? 'text-rose-400' : 'text-emerald-400'}`;
-    }
-
-    function readStoredUsers() {
-      try {
-        const users = JSON.parse(localStorage.getItem(STORAGE_KEYS.users) || '[]');
-        return Array.isArray(users) ? users : [];
-      } catch (error) {
-        return [];
-      }
-    }
-
-    function writeStoredUsers(users) {
-      localStorage.setItem(STORAGE_KEYS.users, JSON.stringify(users));
-    }
-
-    function getStoredCurrentUser() {
-      try {
-        const user = JSON.parse(localStorage.getItem(STORAGE_KEYS.currentUser) || 'null');
-        return user && user.email ? user : null;
-      } catch (error) {
-        return null;
-      }
-    }
-
-    function setStoredCurrentUser(user) {
-      localStorage.setItem(STORAGE_KEYS.currentUser, JSON.stringify(user));
-    }
-
-    function clearStoredCurrentUser() {
-      localStorage.removeItem(STORAGE_KEYS.currentUser);
-    }
-
-    async function sha256(value) {
-      const encoder = new TextEncoder();
-      const data = encoder.encode(value);
-      const hashBuffer = await crypto.subtle.digest('SHA-256', data);
-      return Array.from(new Uint8Array(hashBuffer)).map((byte) => byte.toString(16).padStart(2, '0')).join('');
-    }
-
-    function initSupabaseClient() {
-      const hasSupabaseConfig = SUPABASE_CONFIG.url && SUPABASE_CONFIG.anonKey && !SUPABASE_CONFIG.url.includes('YOUR_PROJECT_ID') && !SUPABASE_CONFIG.anonKey.includes('YOUR_');
-      if (!hasSupabaseConfig) return null;
-
-      if (!window.supabase) {
-        setAuthMessage('Supabase JavaScript SDK did not load. Check your internet connection or script tag.', true);
-        return null;
-      }
-
-      const url = SUPABASE_CONFIG.url;
-      const key = SUPABASE_CONFIG.anonKey;
-      supabase = window.supabase.createClient(url, key);
-      return supabase;
-    }
-
-    async function checkSupabaseSession() {
-      const client = initSupabaseClient();
-      if (client) {
-        try {
-          const { data: { session }, error } = await client.auth.getSession();
-          if (error) throw error;
-
-          if (session?.user) {
-            currentUser = session.user;
-            dom.userWelcomeLabel.textContent = `Signed in as ${session.user.email}`;
-            dom.authView.classList.add('hidden');
-            dom.setupView.classList.remove('hidden');
-            logTerminal('> Supabase authentication successful.', 'success');
-            return;
-          }
-        } catch (error) {
-          logTerminal(`> Auth session check failed: ${error.message}`, 'error');
+    <script>
+      const translations = {
+        en: {
+          systemOnline: 'System Online',
+          schoolPlatform: 'School Platform',
+          heroTitleMain: 'Education that empowers',
+          heroTitleAccent: 'every student in Nepal',
+          heroDescription: 'A modern school system with teacher and student access, digital attendance, subject tracking, coding learning, and a smart support assistant for schools across Nepal.',
+          attendance: 'Attendance',
+          classes: 'Classes',
+          coding: 'Coding',
+          teacherLogin: 'Teacher Login',
+          studentLogin: 'Student Login',
+          teacherEmail: 'Teacher Email',
+          teacherPassword: 'Password',
+          signInToPortal: 'Sign In to Portal',
+          studentEmail: 'Student Email',
+          studentPassword: 'Password',
+          enterStudentPortal: 'Enter Student Portal',
+          demoAccess: 'Demo access:',
+          welcomeBack: 'Welcome Back',
+          notifications: 'Notifications',
+          signOut: 'Sign Out',
+          totalStudents: 'Total Students',
+          presentToday: 'Present Today',
+          activeClasses: 'Active Classes',
+          codingProgress: 'Coding Progress',
+          attendanceOverview: 'Attendance Overview',
+          studentName: 'Student Name',
+          className: 'Class',
+          status: 'Status',
+          time: 'Time',
+          classSchedule: 'Class Schedule',
+          thisWeek: 'This Week',
+          subjects: 'Subjects',
+          liveProgress: 'Live Progress',
+          smartAssistant: 'Smart Assistant',
+          codingLearningHub: 'Coding Learning Hub',
+          studentsCanLearn: 'Students can learn',
+          agentic: 'Agentic',
+          searchPrompt: 'Ask the school assistant...'
+        },
+        ne: {
+          systemOnline: 'सिस्टम ऑनलाइन',
+          schoolPlatform: 'स्कूल प्लेटफर्म',
+          heroTitleMain: 'शिक्षाले सशक्त पार्दछ',
+          heroTitleAccent: 'नेपालका हरेक विद्यार्थीलाई',
+          heroDescription: 'नेपालका विद्यालयहरूको लागि शिक्षक र विद्यार्थी पहुँच, डिजिटल उपस्थिति, विषय ट्र्याकिङ, कोडिङ सिकाइ र स्मार्ट सहायक सङ्गठित स्कूल प्रणाली।',
+          attendance: 'उपस्थिति',
+          classes: 'कक्षा',
+          coding: 'कोडिङ',
+          teacherLogin: 'शिक्षक लगिन',
+          studentLogin: 'विद्यार्थी लगिन',
+          teacherEmail: 'शिक्षक इमेल',
+          teacherPassword: 'पासवर्ड',
+          signInToPortal: 'पोर्टलमा लग इन गर्नुहोस्',
+          studentEmail: 'विद्यार्थी इमेल',
+          studentPassword: 'पासवर्ड',
+          enterStudentPortal: 'विद्यार्थी पोर्टलमा प्रवेश गर्नुहोस्',
+          demoAccess: 'डेमो पहुँच:',
+          welcomeBack: 'स्वागत छ',
+          notifications: 'सूचनाहरू',
+          signOut: 'लग आउट',
+          totalStudents: 'कुल विद्यार्थी',
+          presentToday: 'आज उपस्थित',
+          activeClasses: 'सक्रिय कक्षा',
+          codingProgress: 'कोडिङ प्रगति',
+          attendanceOverview: 'उपस्थिति विहंगावलोकन',
+          studentName: 'विद्यार्थीको नाम',
+          className: 'कक्षा',
+          status: 'स्थिति',
+          time: 'समय',
+          classSchedule: 'कक्षा तालिका',
+          thisWeek: 'यो हप्ता',
+          subjects: 'विषय',
+          liveProgress: 'लाइभ प्रगति',
+          smartAssistant: 'स्मार्ट सहायक',
+          codingLearningHub: 'कोडिङ सिकाइ केन्द्र',
+          studentsCanLearn: 'विद्यार्थीले सिक्न सक्छ',
+          agentic: 'एजेन्टिक',
+          searchPrompt: 'स्कूल सहायकलाई सोध्नुहोस्...'
         }
-      }
+      };
 
-      const savedUser = getStoredCurrentUser();
-      if (savedUser) {
-        currentUser = savedUser;
-        dom.userWelcomeLabel.textContent = `Signed in as ${savedUser.email}`;
-        dom.authView.classList.add('hidden');
-        dom.setupView.classList.remove('hidden');
-        logTerminal('> Local saved session restored.', 'success');
-      }
-    }
-
-    async function handleSignIn(event) {
-      event.preventDefault();
-      const email = document.getElementById('signinEmail').value.trim();
-      const password = document.getElementById('signinPassword').value;
-
-      if (!email || !password) {
-        setAuthMessage('Please enter your email and password.', true);
-        return;
-      }
-
-      const client = initSupabaseClient();
-      if (client) {
-        setAuthMessage('Signing in...');
-
-        try {
-          const { data, error } = await client.auth.signInWithPassword({ email, password });
-          if (error) throw error;
-
-          currentUser = data.user;
-          dom.userWelcomeLabel.textContent = `Signed in as ${data.user.email}`;
-          dom.authView.classList.add('hidden');
-          dom.setupView.classList.remove('hidden');
-          setAuthMessage('Signed in successfully.');
-          logTerminal('> User signed in with Supabase.', 'success');
-          return;
-        } catch (error) {
-          setAuthMessage(error.message || 'Sign in failed.', true);
-          logTerminal(`> Sign-in error: ${error.message}`, 'error');
-          return;
+      const schoolData = {
+        attendance: [
+          { name: 'Anisha Shrestha', className: 'Grade 8-A', status: 'Present', time: '08:40' },
+          { name: 'Bibek Pandey', className: 'Grade 7-B', status: 'Late', time: '08:52' },
+          { name: 'Riya Khadka', className: 'Grade 9-C', status: 'Present', time: '08:38' },
+          { name: 'Suman Gurung', className: 'Grade 10-A', status: 'Absent', time: '—' },
+          { name: 'Nisha Rai', className: 'Grade 6-B', status: 'Present', time: '08:45' }
+        ],
+        schedule: [
+          { day: 'Monday', time: '08:30-09:15', subject: 'Mathematics', room: 'Room 2' },
+          { day: 'Tuesday', time: '09:20-10:10', subject: 'Science', room: 'Lab 1' },
+          { day: 'Wednesday', time: '10:30-11:15', subject: 'English', room: 'Room 6' },
+          { day: 'Thursday', time: '12:00-12:50', subject: 'Coding', room: 'IT Lab' },
+          { day: 'Friday', time: '13:00-13:50', subject: 'Nepali', room: 'Room 4' }
+        ],
+        subjects: [
+          { name: 'Mathematics', teacher: 'Mr. Rajesh', progress: 88, color: 'from-emerald-500 to-teal-500' },
+          { name: 'Science', teacher: 'Ms. Pooja', progress: 81, color: 'from-cyan-500 to-sky-500' },
+          { name: 'English', teacher: 'Mr. Krishna', progress: 72, color: 'from-violet-500 to-purple-500' },
+          { name: 'Coding', teacher: 'Mr. Niraj', progress: 94, color: 'from-amber-500 to-orange-500' }
+        ],
+        lessons: [
+          { title: 'HTML Fundamentals', level: 'Beginner', duration: '20 min', tag: 'Web' },
+          { title: 'CSS Layouts', level: 'Beginner', duration: '25 min', tag: 'Design' },
+          { title: 'JavaScript Logic', level: 'Intermediate', duration: '30 min', tag: 'Logic' },
+          { title: 'Python Basics', level: 'Beginner', duration: '25 min', tag: 'Coding' }
+        ],
+        demoAccounts: {
+          teacher: { email: 'teacher@school.edu.np', password: 'teacher123' },
+          student: { email: 'student@school.edu.np', password: 'student123' }
         }
-      }
-
-      const users = readStoredUsers();
-      const userRecord = users.find((user) => user.email.toLowerCase() === email.toLowerCase());
-
-      if (!userRecord) {
-        setAuthMessage('No account found for this email. Please create one first.', true);
-        return;
-      }
-
-      const passwordHash = await sha256(password);
-      if (userRecord.passwordHash !== passwordHash) {
-        setAuthMessage('Incorrect password. Please try again.', true);
-        return;
-      }
-
-      currentUser = { id: userRecord.id, email: userRecord.email, full_name: userRecord.full_name };
-      setStoredCurrentUser(currentUser);
-      dom.userWelcomeLabel.textContent = `Signed in as ${currentUser.email}`;
-      dom.authView.classList.add('hidden');
-      dom.setupView.classList.remove('hidden');
-      setAuthMessage('Signed in successfully.');
-      logTerminal('> Local account sign-in successful.', 'success');
-    }
-
-    async function handleSignUp(event) {
-      event.preventDefault();
-      const fullName = document.getElementById('signupName').value.trim();
-      const email = document.getElementById('signupEmail').value.trim();
-      const password = document.getElementById('signupPassword').value;
-
-      if (!fullName || !email || !password) {
-        setAuthMessage('Please fill in all fields.', true);
-        return;
-      }
-
-      const client = initSupabaseClient();
-      if (client) {
-        setAuthMessage('Creating account...');
-
-        try {
-          const { data, error } = await client.auth.signUp({
-            email,
-            password,
-            options: {
-              data: {
-                full_name: fullName
-              }
-            }
-          });
-
-          if (error) throw error;
-
-          currentUser = data.user;
-          setAuthMessage('Account created! Check your email for the confirmation message.', false);
-          dom.userWelcomeLabel.textContent = `Signed in as ${data.user.email}`;
-          logTerminal('> New Supabase account created.', 'success');
-          return;
-        } catch (error) {
-          setAuthMessage(error.message || 'Account creation failed.', true);
-          logTerminal(`> Sign-up error: ${error.message}`, 'error');
-          return;
-        }
-      }
-
-      const users = readStoredUsers();
-      const normalizedEmail = email.toLowerCase();
-      if (users.some((user) => user.email.toLowerCase() === normalizedEmail)) {
-        setAuthMessage('An account with this email already exists.', true);
-        return;
-      }
-
-      const passwordHash = await sha256(password);
-      const newUser = {
-        id: (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : `local-${Date.now()}-${Math.random().toString(16).slice(2)}`,
-        full_name: fullName,
-        email: normalizedEmail,
-        passwordHash,
-        createdAt: new Date().toISOString()
       };
 
-      users.push(newUser);
-      writeStoredUsers(users);
-      currentUser = { id: newUser.id, email: newUser.email, full_name: newUser.full_name };
-      setStoredCurrentUser(currentUser);
-      setAuthMessage('Account created successfully. You can now sign in.', false);
-      dom.userWelcomeLabel.textContent = `Signed in as ${newUser.email}`;
-      dom.authView.classList.add('hidden');
-      dom.setupView.classList.remove('hidden');
-      logTerminal('> Local account created successfully.', 'success');
-    }
+      const state = { currentRole: 'teacher', language: 'en' };
 
-    async function signOutUser() {
-      const client = initSupabaseClient();
-      if (client) {
-        try {
-          const { error } = await client.auth.signOut();
-          if (error) throw error;
+      const authMessage = document.getElementById('authMessage');
+      const authSection = document.getElementById('authSection');
+      const dashboardSection = document.getElementById('dashboardSection');
+      const userGreeting = document.getElementById('userGreeting');
+      const teacherLoginForm = document.getElementById('teacherLoginForm');
+      const studentLoginForm = document.getElementById('studentLoginForm');
+      const teacherTabBtn = document.getElementById('teacherTabBtn');
+      const studentTabBtn = document.getElementById('studentTabBtn');
 
-          currentUser = null;
-          dom.userWelcomeLabel.textContent = 'Signed in as Guest';
-          dom.setupView.classList.add('hidden');
-          dom.chatView.classList.add('hidden');
-          dom.authView.classList.remove('hidden');
-          setAuthMessage('You have been signed out.');
-          logTerminal('> User signed out.', 'warning');
-          return;
-        } catch (error) {
-          logTerminal(`> Sign out error: ${error.message}`, 'error');
-          return;
-        }
-      }
-
-      currentUser = null;
-      clearStoredCurrentUser();
-      dom.userWelcomeLabel.textContent = 'Signed in as Guest';
-      dom.setupView.classList.add('hidden');
-      dom.chatView.classList.add('hidden');
-      dom.authView.classList.remove('hidden');
-      setAuthMessage('You have been signed out.');
-      logTerminal('> Local session cleared.', 'warning');
-    }
-
-    dom.signinForm.addEventListener('submit', handleSignIn);
-    dom.signupForm.addEventListener('submit', handleSignUp);
-
-    function initializeSystem() {
-      const keyInput = document.getElementById('apiKeyInput');
-      if (keyInput && keyInput.value) {
-        API_KEY = keyInput.value.trim();
-      }
-
-      logTerminal('> Bypassing external key requirement...', 'system');
-      logTerminal('> Connecting to Shikshya Global instance...', 'system');
-
-      setTimeout(() => {
-        logTerminal('> Authorization accepted. Engine Online...', 'success');
-        dom.setupView.classList.add('hidden');
-        dom.chatView.classList.remove('hidden');
-        dom.chatView.classList.add('flex');
-
-        dom.statusDot.className = 'w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.8)]';
-        dom.statusText.textContent = 'SHIKSHYA ONLINE';
-        dom.statusText.className = 'text-emerald-400';
-
-        logTerminal('> humanity Nepal soul successfully integrated.', 'system');
-        logTerminal('> Connection established with connected mallik group engine Niraj Mallik soul.', 'network');
-      }, 800);
-    }
-
-    if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
-      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-      recognition = new SpeechRecognition();
-      recognition.continuous = false;
-      recognition.interimResults = false;
-
-      recognition.onstart = function() {
-        isRecording = true;
-        const micBtn = document.getElementById('micBtn');
-        micBtn.classList.remove('text-slate-400');
-        micBtn.classList.add('text-rose-500', 'animate-pulse');
-        logTerminal('> Voice array initialized. Listening for commands...', 'info');
-      };
-
-      recognition.onresult = function(event) {
-        const transcript = event.results[0][0].transcript;
-        dom.userInput.value += (dom.userInput.value ? ' ' : '') + transcript;
-        dom.userInput.dispatchEvent(new Event('input'));
-        logTerminal('> Voice transcribed successfully.', 'success');
-      };
-
-      recognition.onerror = function(event) {
-        logTerminal(`> Voice array error: ${event.error}`, 'error');
-        stopVoice();
-      };
-
-      recognition.onend = function() {
-        stopVoice();
-      };
-    }
-
-    function toggleVoice() {
-      if (!recognition) {
-        logTerminal('> Voice commands not supported in this browser environment.', 'error');
-        return;
-      }
-      if (isRecording) {
-        recognition.stop();
-      } else {
-        recognition.start();
-      }
-    }
-
-    function stopVoice() {
-      isRecording = false;
-      const micBtn = document.getElementById('micBtn');
-      if (micBtn) {
-        micBtn.classList.add('text-slate-400');
-        micBtn.classList.remove('text-rose-500', 'animate-pulse');
-      }
-    }
-
-    function handleImageUpload(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(event) {
-        const base64String = event.target.result;
-        const mimeType = file.type;
-        const data = base64String.split(',')[1];
-        attachedMedia = { mimeType, data, dataUrl: base64String };
-
-        document.getElementById('previewImg').src = base64String;
-        document.getElementById('attachmentPreview').classList.remove('hidden');
-        logTerminal(`> Image localized in buffer: ${file.name}`, 'info');
-      };
-      reader.readAsDataURL(file);
-      e.target.value = '';
-    }
-
-    function handleFileUpload(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(event) {
-        const text = event.target.result;
-        const fileContext = `\n[Contents of attached file "${file.name}"]:\n\`\`\`\n${text}\n\`\`\`\n`;
-        dom.userInput.value += fileContext;
-        dom.userInput.dispatchEvent(new Event('input'));
-        logTerminal(`> File parsed and injected into context: ${file.name}`, 'success');
-      };
-      reader.readAsText(file);
-      e.target.value = '';
-    }
-
-    function clearAttachment() {
-      attachedMedia = null;
-      document.getElementById('attachmentPreview').classList.add('hidden');
-      document.getElementById('previewImg').src = '';
-      logTerminal('> Image attachment buffer cleared.', 'info');
-    }
-
-    function handleEnter(e) {
-      if (e.key === 'Enter' && !e.shiftKey) {
-        e.preventDefault();
-        handleSend();
-      }
-    }
-
-    async function handleSend() {
-      const text = dom.userInput.value.trim();
-      if ((!text && !attachedMedia) || isProcessing) return;
-
-      appendMessage('user', text, attachedMedia);
-      dom.userInput.value = '';
-      dom.userInput.style.height = 'auto';
-
-      isProcessing = true;
-      dom.sendBtn.disabled = true;
-      dom.userInput.disabled = true;
-
-      logTerminal('> TX: Transmitting parameters to Core...', 'network');
-
-      const parts = [];
-      if (text) parts.push({ text: text });
-      if (attachedMedia) {
-        parts.push({
-          inlineData: {
-            mimeType: attachedMedia.mimeType,
-            data: attachedMedia.data
+      function setLanguage(lang) {
+        state.language = lang;
+        document.documentElement.lang = lang;
+        const allText = document.querySelectorAll('[data-i18n]');
+        allText.forEach((el) => {
+          const key = el.dataset.i18n;
+          if (translations[lang] && translations[lang][key]) {
+            el.textContent = translations[lang][key];
           }
         });
+
+        document.getElementById('langEnBtn').className = `lang-btn rounded-full px-2.5 py-1 text-xs font-semibold ${lang === 'en' ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : 'text-slate-300 border border-slate-700'}`;
+        document.getElementById('langNeBtn').className = `lang-btn rounded-full px-2.5 py-1 text-xs font-semibold ${lang === 'ne' ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : 'text-slate-300 border border-slate-700'}`;
+
+        const assistantInput = document.getElementById('assistantInput');
+        if (assistantInput) {
+          assistantInput.placeholder = lang === 'en' ? 'Ask the school assistant...' : 'स्कूल सहायकलाई सोध्नुहोस्...';
+        }
       }
-      chatHistory.push({ role: 'user', parts: parts });
 
-      clearAttachment();
-      const typingId = showTypingIndicator();
+      function setAuthTab(role) {
+        state.currentRole = role;
+        const isTeacher = role === 'teacher';
+        teacherTabBtn.classList.toggle('active', isTeacher);
+        studentTabBtn.classList.toggle('active', !isTeacher);
+        teacherLoginForm.classList.toggle('hide', !isTeacher);
+        studentLoginForm.classList.toggle('hide', isTeacher);
+        teacherTabBtn.classList.toggle('text-emerald-200', isTeacher);
+        teacherTabBtn.classList.toggle('text-slate-300', !isTeacher);
+        studentTabBtn.classList.toggle('text-cyan-200', !isTeacher);
+        studentTabBtn.classList.toggle('text-slate-300', isTeacher);
+      }
 
-      try {
-        const payload = {
-          contents: chatHistory,
-          systemInstruction: {
-            parts: [{ text: SYSTEM_INSTRUCTION }]
-          }
-        };
+      function setAuthMessage(text, isSuccess = true) {
+        authMessage.textContent = text;
+        authMessage.className = `mt-4 min-h-[24px] text-xs ${isSuccess ? 'text-emerald-300' : 'text-rose-300'}`;
+      }
 
-        const startTime = performance.now();
-        const response = await fetch(`${API_URL}?key=${API_KEY}`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
+      function renderAttendance() {
+        const tbody = document.getElementById('attendanceTableBody');
+        tbody.innerHTML = schoolData.attendance.map((item) => {
+          const statusClass = item.status === 'Present' ? 'text-emerald-300' : item.status === 'Late' ? 'text-amber-300' : 'text-rose-300';
+          return `
+            <tr>
+              <td class="px-4 py-3 text-slate-100 font-medium">${item.name}</td>
+              <td class="px-4 py-3 text-slate-300">${item.className}</td>
+              <td class="px-4 py-3"><span class="px-2.5 py-1 rounded-full border ${item.status === 'Present' ? 'border-emerald-500/30 bg-emerald-500/10' : item.status === 'Late' ? 'border-amber-500/30 bg-amber-500/10' : 'border-rose-500/30 bg-rose-500/10'} ${statusClass}">${item.status}</span></td>
+              <td class="px-4 py-3 text-slate-300">${item.time}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      function renderSchedule() {
+        const scheduleGrid = document.getElementById('scheduleGrid');
+        scheduleGrid.innerHTML = schoolData.schedule.map((entry) => `
+          <div class="rounded-2xl border border-slate-700 bg-slate-950/40 p-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs uppercase tracking-[0.18em] text-cyan-300">${entry.day}</span>
+              <span class="font-semibold text-emerald-300">${entry.time}</span>
+            </div>
+            <h5 class="mt-3 text-lg font-bold">${entry.subject}</h5>
+            <p class="mt-1 text-sm text-slate-300">${entry.room}</p>
+          </div>
+        `).join('');
+      }
+
+      function renderSubjects() {
+        const subjectList = document.getElementById('subjectList');
+        subjectList.innerHTML = schoolData.subjects.map((subject) => `
+          <div class="rounded-2xl border border-slate-700 bg-slate-950/40 p-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h5 class="font-bold text-lg">${subject.name}</h5>
+                <p class="text-sm text-slate-400">${subject.teacher}</p>
+              </div>
+              <span class="text-sm font-semibold text-emerald-300">${subject.progress}%</span>
+            </div>
+            <div class="mt-4 h-2.5 rounded-full bg-slate-800 overflow-hidden">
+              <div class="h-full rounded-full bg-gradient-to-r ${subject.color}" style="width:${subject.progress}%"></div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      function renderLessons() {
+        const codingLessons = document.getElementById('codingLessons');
+        codingLessons.innerHTML = schoolData.lessons.map((lesson) => `
+          <div class="rounded-3xl border border-slate-700 bg-slate-950/45 p-5 hover:border-cyan-500/40 hover:shadow-[0_0_20px_rgba(34,211,238,0.10)] transition-all">
+            <div class="flex items-center justify-between">
+              <span class="rounded-full border border-violet-500/30 bg-violet-500/10 px-2.5 py-1 text-[10px] uppercase tracking-[0.16em] text-violet-200">${lesson.tag}</span>
+              <i class="fa-solid fa-arrow-right text-slate-400"></i>
+            </div>
+            <h5 class="mt-4 text-xl font-bold">${lesson.title}</h5>
+            <p class="mt-2 text-sm text-slate-300">${lesson.level} • ${lesson.duration}</p>
+            <button class="mt-5 rounded-xl border border-slate-700 bg-slate-900/70 px-3 py-2 text-sm font-medium text-white">Start Lesson</button>
+          </div>
+        `).join('');
+      }
+
+      function renderAssistantMessages() {
+        const messages = document.getElementById('assistantMessages');
+        const history = [
+          { role: 'bot', text: 'Welcome! I can help with attendance, class schedules, homework, and student coding practice.' },
+          { role: 'user', text: 'Show today attendance' },
+          { role: 'bot', text: '94% of students are present today. 389 are present and 24 are absent or late.' }
+        ];
+
+        messages.innerHTML = history.map((msg) => `
+          <div class="mb-3 ${msg.role === 'user' ? 'text-right' : ''}">
+            <div class="inline-block rounded-2xl px-3 py-2 text-sm ${msg.role === 'user' ? 'bg-cyan-500/20 text-cyan-100 border border-cyan-500/20' : 'bg-slate-800/80 text-slate-200 border border-slate-700'} max-w-[85%]">
+              ${msg.text}
+            </div>
+          </div>
+        `).join('');
+        messages.scrollTop = messages.scrollHeight;
+      }
+
+      function getAssistantReply(prompt) {
+        const text = prompt.toLowerCase();
+
+        if (text.includes('attendance')) {
+          return 'Today attendance is strong. 389 students are present, 24 are absent or late, and overall attendance is 94%.';
+        }
+
+        if (text.includes('coding') || text.includes('code')) {
+          return 'Recommended coding practice: HTML basics, CSS layout, JavaScript logic, and Python functions. Start with a 20-minute warm-up exercise and then build a mini project.';
+        }
+
+        if (text.includes('homework') || text.includes('assignment')) {
+          return 'Today’s homework: Grade 8 math worksheet, Science lab reflection, and a 15-minute coding exercise on JavaScript loops.';
+        }
+
+        if (text.includes('schedule') || text.includes('class')) {
+          return 'This week classes include Mathematics, Science, English, Coding, and Nepali. Use the schedule panel for exact room and time details.';
+        }
+
+        return 'I can help monitor attendance, show homework, suggest coding practice, and support teacher/student learning tasks for the school portal.';
+      }
+
+      function handleAssistantSend() {
+        const input = document.getElementById('assistantInput');
+        const prompt = input.value.trim();
+        if (!prompt) return;
+
+        const messages = document.getElementById('assistantMessages');
+        messages.innerHTML += `
+          <div class="mb-3 text-right">
+            <div class="inline-block rounded-2xl px-3 py-2 text-sm bg-cyan-500/20 text-cyan-100 border border-cyan-500/20 max-w-[85%]">${prompt}</div>
+          </div>
+        `;
+
+        const botReply = getAssistantReply(prompt);
+        setTimeout(() => {
+          messages.innerHTML += `
+            <div class="mb-3">
+              <div class="inline-block rounded-2xl px-3 py-2 text-sm bg-slate-800/80 text-slate-200 border border-slate-700 max-w-[85%]">${botReply}</div>
+            </div>
+          `;
+          messages.scrollTop = messages.scrollHeight;
+        }, 300);
+
+        input.value = '';
+      }
+
+      function handleLogin(role, email, password) {
+        const account = schoolData.demoAccounts[role];
+        if (!email || !password) {
+          setAuthMessage(role === 'teacher' ? 'Please enter teacher email and password.' : 'Please enter student email and password.', false);
+          return;
+        }
+
+        const match = account && email.toLowerCase() === account.email && password === account.password;
+        if (!match) {
+          setAuthMessage(role === 'teacher' ? 'Teacher credentials not matching. Use demo teacher account.' : 'Student credentials not matching. Use demo student account.', false);
+          return;
+        }
+
+        setAuthMessage(role === 'teacher' ? 'Teacher login successful.' : 'Student login successful.');
+        authSection.classList.add('hide');
+        dashboardSection.classList.remove('hide');
+        userGreeting.textContent = role === 'teacher' ? 'Teacher Dashboard' : 'Student Dashboard';
+      }
+
+      teacherLoginForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        handleLogin('teacher', document.getElementById('teacherEmail').value, document.getElementById('teacherPassword').value);
+      });
+
+      studentLoginForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        handleLogin('student', document.getElementById('studentEmail').value, document.getElementById('studentPassword').value);
+      });
+
+      document.getElementById('demoTeacherBtn').addEventListener('click', () => {
+        document.getElementById('teacherEmail').value = schoolData.demoAccounts.teacher.email;
+        document.getElementById('teacherPassword').value = schoolData.demoAccounts.teacher.password;
+        handleLogin('teacher', schoolData.demoAccounts.teacher.email, schoolData.demoAccounts.teacher.password);
+      });
+
+      document.getElementById('demoStudentBtn').addEventListener('click', () => {
+        document.getElementById('studentEmail').value = schoolData.demoAccounts.student.email;
+        document.getElementById('studentPassword').value = schoolData.demoAccounts.student.password;
+        handleLogin('student', schoolData.demoAccounts.student.email, schoolData.demoAccounts.student.password);
+      });
+
+      document.getElementById('signOutBtn').addEventListener('click', () => {
+        dashboardSection.classList.add('hide');
+        authSection.classList.remove('hide');
+        teacherLoginForm.reset();
+        studentLoginForm.reset();
+        setAuthMessage('You have signed out successfully.');
+      });
+
+      document.getElementById('assistantSendBtn').addEventListener('click', handleAssistantSend);
+      document.getElementById('assistantInput').addEventListener('keydown', (event) => {
+        if (event.key === 'Enter') handleAssistantSend();
+      });
+
+      document.querySelectorAll('.assistant-prompt').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const input = document.getElementById('assistantInput');
+          input.value = btn.dataset.prompt;
+          handleAssistantSend();
         });
+      });
 
-        const data = await response.json();
-        removeTypingIndicator(typingId);
+      document.getElementById('teacherTabBtn').addEventListener('click', () => setAuthTab('teacher'));
+      document.getElementById('studentTabBtn').addEventListener('click', () => setAuthTab('student'));
+      document.getElementById('langEnBtn').addEventListener('click', () => setLanguage('en'));
+      document.getElementById('langNeBtn').addEventListener('click', () => setLanguage('ne'));
 
-        if (!response.ok) {
-          throw new Error(data.error?.message || 'Unknown API Error');
-        }
-
-        const aiText = data.candidates?.[0]?.content?.parts?.[0]?.text;
-
-        if (aiText) {
-          const endTime = performance.now();
-          const latency = (endTime - startTime).toFixed(0);
-          logTerminal(`> RX: Response generated in ${latency}ms via Quantum Routing.`, 'success');
-          appendMessage('ai', aiText);
-          chatHistory.push({ role: 'model', parts: [{ text: aiText }] });
-        } else {
-          throw new Error('Empty response from AI core.');
-        }
-      } catch (error) {
-        removeTypingIndicator(typingId);
-        logTerminal(`> CRITICAL ERROR: ${error.message}`, 'error');
-        appendMessage('error', 'System Error: Unable to process request. Check terminal for details.');
-        chatHistory.pop();
-      } finally {
-        isProcessing = false;
-        dom.sendBtn.disabled = false;
-        dom.userInput.disabled = false;
-        dom.userInput.focus();
-        scrollToBottom();
-      }
-    }
-
-    function scrollToBottom() {
-      setTimeout(() => {
-        dom.chatHistory.scrollTop = dom.chatHistory.scrollHeight;
-      }, 50);
-    }
-
-    function appendMessage(sender, text, media = null) {
-      const id = `msg-${Date.now()}`;
-      const wrapper = document.createElement('div');
-      wrapper.id = id;
-      wrapper.className = `flex items-start gap-4 animate-[fadeIn_0.3s_ease-out] ${sender === 'user' ? 'flex-row-reverse' : ''}`;
-
-      let avatarHtml = '';
-      let bubbleClass = '';
-      let headerHtml = '';
-
-      if (sender === 'user') {
-        avatarHtml = `<div class="w-8 h-8 rounded-full bg-slate-700 flex items-center justify-center flex-shrink-0 border border-slate-600"><i class="fa-solid fa-user-graduate text-xs text-slate-200"></i></div>`;
-        bubbleClass = 'bg-cyan-900/30 border border-cyan-500/30 text-slate-100 rounded-2xl rounded-tr-none';
-        headerHtml = '<span class="text-[10px] font-bold text-cyan-500 uppercase tracking-wider mr-1 text-right block mb-1">Student</span>';
-      } else if (sender === 'ai') {
-        avatarHtml = `<div class="w-8 h-8 rounded-full bg-gradient-to-br from-cyan-500 to-purple-600 flex items-center justify-center flex-shrink-0 shadow-[0_0_10px_rgba(6,182,212,0.4)]"><i class="fa-solid fa-robot text-xs text-white"></i></div>`;
-        bubbleClass = 'bg-slate-800/80 border border-slate-700 text-slate-200 rounded-2xl rounded-tl-none';
-        headerHtml = '<span class="text-[10px] font-bold text-purple-400 uppercase tracking-wider ml-1 block mb-1">Shikshya Global Soul</span>';
-      } else if (sender === 'error') {
-        avatarHtml = `<div class="w-8 h-8 rounded-full bg-rose-900 flex items-center justify-center flex-shrink-0 border border-rose-500"><i class="fa-solid fa-triangle-exclamation text-xs text-rose-200"></i></div>`;
-        bubbleClass = 'bg-rose-950/50 border border-rose-500/50 text-rose-200 rounded-2xl rounded-tl-none';
-        headerHtml = '<span class="text-[10px] font-bold text-rose-500 uppercase tracking-wider ml-1 block mb-1">SYSTEM FAULT</span>';
-      }
-
-      let formattedText = '';
-      if (text) {
-        formattedText = escapeHtml(text)
-          .replace(/\*\*(.*?)\*\*/g, '<strong class="text-white">$1</strong>')
-          .replace(/\*(.*?)\*/g, '<em class="text-slate-300">$1</em>')
-          .replace(/`(.*?)`/g, '<code class="bg-slate-950 text-cyan-300 px-1.5 py-0.5 rounded text-xs font-mono">$1</code>')
-          .replace(/\n/g, '<br>');
-      }
-
-      let mediaHtml = '';
-      if (media) {
-        mediaHtml = `<img src="${media.dataUrl}" class="max-w-[200px] rounded-lg ${text ? 'mb-2' : ''} border border-slate-600/50" alt="Attached media" />`;
-      }
-
-      wrapper.innerHTML = `
-        ${avatarHtml}
-        <div class="flex flex-col max-w-[85%]">
-          ${headerHtml}
-          <div class="${bubbleClass} p-3.5 text-sm leading-relaxed shadow-sm">
-            ${mediaHtml}
-            ${formattedText}
-          </div>
-        </div>
-      `;
-
-      dom.chatHistory.appendChild(wrapper);
-      scrollToBottom();
-    }
-
-    function showTypingIndicator() {
-      const id = `typing-${Date.now()}`;
-      const wrapper = document.createElement('div');
-      wrapper.id = id;
-      wrapper.className = 'flex items-start gap-4 animate-[fadeIn_0.3s_ease-out]';
-
-      wrapper.innerHTML = `
-        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-cyan-500 to-purple-600 flex items-center justify-center flex-shrink-0 shadow-[0_0_10px_rgba(6,182,212,0.4)]">
-          <i class="fa-solid fa-microchip text-xs text-white"></i>
-        </div>
-        <div class="flex flex-col">
-          <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider ml-1 block mb-1">Processing</span>
-          <div class="bg-slate-800/50 border border-slate-700 rounded-2xl rounded-tl-none px-4 py-3 text-sm flex items-center h-10">
-            <div class="typing-indicator"><span></span><span></span><span></span></div>
-          </div>
-        </div>
-      `;
-      dom.chatHistory.appendChild(wrapper);
-      scrollToBottom();
-      return id;
-    }
-
-    function removeTypingIndicator(id) {
-      const el = document.getElementById(id);
-      if (el) el.remove();
-    }
-
-    function clearChat() {
-      chatHistory = [];
-      dom.chatHistory.innerHTML = '';
-      logTerminal('> Memory wiped. Context window reset to zero.', 'warning');
-      appendMessage('ai', 'Memory matrix cleared. I am ready to process new data.');
-    }
-
-    function escapeHtml(unsafe) {
-      return unsafe
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#039;');
-    }
-
-    document.getElementById('userInput').addEventListener('keydown', handleEnter);
-    setAuthTab('signin');
-    checkSupabaseSession();
-  </script>
-</body>
+      renderAttendance();
+      renderSchedule();
+      renderSubjects();
+      renderLessons();
+      renderAssistantMessages();
+      setAuthTab('teacher');
+      setLanguage('en');
+    </script>
+  </body>
 </html>
